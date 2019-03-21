@@ -96,6 +96,7 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 |skipafter |integer; default 0 |See ORTB 2.5 section 3.2.7|
 |minbitrate |integer; recommended; default 0 |See ORTB 2.5 section 3.2.7|
 |maxbitrate |integer; recommended; default 20000 |See ORTB 2.5 section 3.2.7|
+|playbackmethod |integer array; recommended; default [2] |See ORTB 2.5 section 5.10|
 |pos |integer; recommended |See ORTB 2.5 section 3.2.7|
 
 ## Object: Format
