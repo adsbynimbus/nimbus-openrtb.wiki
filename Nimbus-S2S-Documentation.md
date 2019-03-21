@@ -87,7 +87,7 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 |mimes |string array; required |See ORTB 2.5 section 3.2.7, example **[video/mp4]**|
 |minduration |integer; recommended; defaults 0 |See ORTB 2.5 section 3.2.7|
 |maxduration |integer; recommended; defaults 60 |See ORTB 2.5 section 3.2.7|
-|protocols |integer array; recommended |See ORTB 2.5 section 3.2.7 example **[2,3,5,6]** which means include vast version 2 and 3 inline and wrapped|
+|protocols |integer array; recommended |See ORTB 2.5 section 3.2.7 example **[2,3,4,5]** which means include vast version 2 and 3 inline and wrapped|
 |w |integer |See ORTB 2.5 section 3.2.7, this is equal to the devices width|
 |h |integer |See ORTB 2.5 section 3.2.7, this is equal to the devices height|
 |startdelay |integer; default 0 |See ORTB 2.5 section 3.2.7|
