@@ -1,0 +1,498 @@
+# Nimbus Publisher API Documentation
+
+
+The Nimbus ad server is Open Real-Time Bidding ([ORTB](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf)) version 2.5 compliant, however please review below as the spec has been optimized for communication performance around the Nimbus specific hybrid auctions.
+
+Endpoint: https://[ask_project_manager].adsbynimbus.com/rta/v1
+Method: **POST**
+
+## Request Headers
+The following headers are **required** with the request:
+ - Content-Type: application/json
+ - x-openrtb-version: 2.5
+ 
+It is also suggested that the following headers are also sent along with the request
+ - Content-Encoding: gzip
+
+**Note:** Nimbus is http/2 compatible and it is also recommend to use http/2 if possible 
+
+## Object: BidRequest
+
+|Atribute|Type|Description|
+|--|--|--|
+|imp |object array; required | Array of ORTB 2.5 objects, currently only an array of size 1 is valid, see section 3.2.4|
+|app |object; required |See ORTB 2.5 section 3.2.14|
+|device |object; required |See ORTB 2.5 section 3.2.18|
+|format |object; required |See ORTB 2.5 section 3.2.10. This is a Nimbus modification which allows the device height and width to be passed outside of the banner and video objects, this is used for demand partners that are not yet on the ORTB spec|
+|user |object; recommended |See ORTB 2.5 section 3.2.18|
+|test |integer; default 0 |Indicator of test mode in which auctions are not billable, where 0 = live mode, 1 = test mode|
+|tmax |integer; default 500 |See ORTB 2.5 section 3.2.1|
+|regs |object; recommended |See ORTB 2.5 section 3.2.1|
+|ext |object; required |Nimbus specific extension needed for authentication validation|
+
+## Object: Ext (BidRequest extension object)
+|Atribute|Type|Description|
+|--|--|--|
+|api_key |string; required |Needed to validate the request to Nimbus, please ask your ad manager for this key|
+|session_id |string; required |Needed for tracing and potential client side rate limiting, this id should be passed for each ad request, for the entire user session|
+
+## Object: Regs
+
+|Atribute|Type|Description|
+|--|--|--|
+|coppa |integer |See ORTB 2.5 section 3.2.3|
+|ext |object; recommended|See ORTB 2.5 section 3.2.3, to be GDPR compliant, the consent value is passed in this extension|
+
+## Object: Ext (Regs extension object)
+|Atribute|Type|Description|
+|--|--|--|
+|gdpr |integer; default 0 |See section [gdpr compliance documentation](https://iabtechlab.com/wp-content/uploads/2018/02/OpenRTB_Advisory_GDPR_2018-02.pdf)
+
+## Object: Imp
+
+The impression object has been modified from the ORTB specification.  Nimbus allows for both the Banner object and Video object to be present in the same Imp object. This is to allow for dual auctions to be triggered on the Nimbus ad server, where both static inventory and video inventory are part of the same auction. This removes the need to make two separate calls to Nimbus. 
+**note: While  both the banner object and video object are optional, at least 1 must be present in the request**
+
+
+|Atribute|Type|Description|
+|--|--|--|
+|banner |object; optional |See ORTB 2.5 section 3.2.6|
+|video |object; optional |See ORTB 2.5 section 3.2.7|
+|displaymanager |string; |See ORTB 2.5 section 3.2.4|
+|displaymanagerserver |string; |See ORTB 2.5 section 3.2.4|
+|instl |integer; default 0 |See ORTB 2.5 section 3.2.4|
+|bidfloor |float; default 1.00 |This deviates from 2.5, this is the base auction floor, however it is best to speak to your Nimbus ad manager what a base floor should be|
+|secure |integer; default 1 |See ORTB 2.5 section 3.2.4|
+
+
+## Object: Banner
+**note: The height and width in the banner object is extremely important and it is not equal to the height and width of the device. Take special care as it effects the types of ads returned**
+
+
+|Atribute|Type|Description|
+|--|--|--|
+|bidfloor |float; default 2.00 |This deviates from 2.5 this is the floor for the Banner object, used because of the Nimbus dual auction setup|
+|format |object array; recommended |See ORTB 2.5 section 3.2.6, is an array of supported ad sizes for the placement, see the example bid request for an example|
+|w |integer |See ORTB 2.5 section 3.2.6, this is equal to a single supported ad size. For example for interstitial ads set to 320, rectangle banners set to 300, and for small banners set to 728|
+|h |integer |See ORTB 2.5 section 3.2.6 this is equal to a single supported ad size. For example for interstitial ads set to 420, rectangle banners set to 250, and for small banners set to 90|
+|pos |integer; recommended |See ORTB 2.5 section 3.2.6|
+|mimes |string array; recommended; default ["text/html"] |See ORTB 2.5 section 3.2.6|
+|api |integer array |See ORTB 2.5 section 3.2.6|
+
+## Object: Video
+
+|Atribute|Type|Description|
+|--|--|--|
+|bidfloor |float; default 3.00 |This deviates from 2.5 this is the floor for the Video object, used because of the Nimbus dual auction setup|
+|mimes |string array; required |See ORTB 2.5 section 3.2.7, example **[video/mp4]**|
+|minduration |integer; recommended; defaults 0 |See ORTB 2.5 section 3.2.7|
+|maxduration |integer; recommended; defaults 60 |See ORTB 2.5 section 3.2.7|
+|protocols |integer array; recommended |See ORTB 2.5 section 3.2.7 example **[2,3,5,6]** which means include vast version 2 and 3 inline and wrapped|
+|w |integer |See ORTB 2.5 section 3.2.7, this is equal to the devices width|
+|h |integer |See ORTB 2.5 section 3.2.7, this is equal to the devices height|
+|startdelay |integer; default 0 |See ORTB 2.5 section 3.2.7|
+|skip |integer |See ORTB 2.5 section 3.2.7|
+|skipmin |integer; default 0 |See ORTB 2.5 section 3.2.7|
+|skipafter |integer; default 0 |See ORTB 2.5 section 3.2.7|
+|minbitrate |integer; recommended; default 0 |See ORTB 2.5 section 3.2.7|
+|maxbitrate |integer; recommended; default 20000 |See ORTB 2.5 section 3.2.7|
+|pos |integer; recommended |See ORTB 2.5 section 3.2.7|
+
+## Object: Format
+This is object normally is found with the imp[0].banner, however Nimbus requires that this object also be passed at the request level. `bidrequest.format`, this is to support SSPs and DSPs that use legacy (non RTB) integrations on Nimbus.  This is equal the device's height and width
+
+|Atribute|Type|Description|
+|--|--|--|
+|w |int; required |See ORTB 2.5 section 3.2.10|
+|h |int; required |See ORTB 2.5 section 3.2.10|
+
+## Object: App
+
+|Atribute|Type|Description|
+|--|--|--|
+|name |string; required |See ORTB 2.5 section 3.2.13|
+|bundle |string; required |See ORTB 2.5 section 3.2.13, please ask your ad manager for details around passing the proper bundle to avoid fraud|
+|domain |string; required |See ORTB 2.5 section 3.2.13|
+|storeurl |string; required |See ORTB 2.5 section 3.2.13|
+|cat |string array; required |See ORTB 2.5 section 3.2.13|
+|paid |int; recommended |See ORTB 2.5 section 3.2.13|
+|publisher |object; recommended |See ORTB 2.5 section 3.2.13, **if working with Facebook **|
+
+## Object: Publisher
+
+|Atribute|Type|Description|
+|--|--|--|
+|name |string; recommended |See ORTB 2.5 section 3.2.13|
+|domain |string; recommended |See ORTB 2.5 section 3.2.13|
+|cat |string array; recommended |See ORTB 2.5 section 3.2.13|
+|ext |object; optional |See ORTB 2.5 section 3.2.13|
+
+## Object: Ext (Publisher extension object)
+
+|Atribute|Type|Description|
+|--|--|--|
+|facebook_app_id |string; optional |Needed if integrated with facebook demand and to run them in the auction, this is equal your facebook app id|
+
+
+## Object: Device
+
+|Atribute|Type|Description|
+|--|--|--|
+|ua |string; required |See ORTB 2.5 section 3.2.18, this **must** be a valid webview based user-agent, not a constructed one otherwise traffic will be flagged as fraud|
+|geo |object; recommended |See ORTB 2.5 section 3.2.18|
+|ip |string; required |See ORTB 2.5 section 3.2.18, this **must** be the ip on the handheld device not a server ip, if is missing the `X-Forwarded-For` header will be looked for the ip. If the body and header are missing the IP the request will fail|
+|devicetype |integer |See ORTB 2.5 section 3.2.18|
+|make |string; required|See ORTB 2.5 section 3.2.18, if `make` is ios the make should be `apple`|
+|model |string; required|See ORTB 2.5 section 3.2.18m, if the `os` is ios the model should be `iphone`|
+|os |string; required|See ORTB 2.5 section 3.2.18, this is a Nimbus + DSP requirement. os is either `android` or `ios`|
+|osv |string; recommended|See ORTB 2.5 section 3.2.18|
+|connectiontype |integer;|See ORTB 2.5 section 3.2.18|
+|ifa |string; required|See ORTB 2.5 section 3.2.18, this is also known as the advertising id|
+
+## Object: Geo
+If the Geo object is missing from the Device object, the geolocation will be determined using the ip of the device and a Geo object will be constructed from that
+
+|Atribute|Type|Description|
+|--|--|--|
+|lat |float; required |See ORTB 2.5 section 3.2.19|
+|lon |float; recommended |See ORTB 2.5 section 3.2.19|
+|type |int; recommended |See ORTB 2.5 section 3.2.19|
+|accuracy |int; recommended |See ORTB 2.5 section 3.2.19|
+|country |string; required |See ORTB 2.5 section 3.2.19|
+|city |string |See ORTB 2.5 section 3.2.19|
+
+
+## Object: User
+If the Geo object is missing from the Device object, the geolocation will be determined using the ip of the device and a Geo object will be constructed from that
+
+|Atribute|Type|Description|
+|--|--|--|
+|age |int; recommended |Nimbus specific it provides an alternative to `yob` |
+|buyeruid |string; recommended |See ORTB 2.5 section 3.2.20, it is used to incorporate facebook into the auction and is equal to the facebook bidder token in this use case |
+|yob |int; recommended |See ORTB 2.5 section 3.2.20 |
+|gender |string; recommended |See ORTB 2.5 section 3.2.20 |
+
+## Object: Ext (User extension object)
+
+|Atribute|Type|Description|
+|--|--|--|
+|consent |string; optional |Nimbus specific, this is the IAB consent string, this string can be created by Nimbus under certain conditions, for more details ask your ad manager |
+|did_consent |integer; default 0 |Nimbus specific, the value can either be 0 or 1. It indicates that a user consented to GDPR |
+
+
+
+## Static Bid Request Body Example
+
+```javascript
+{
+   "imp":[
+      {
+         "banner":{
+            "format":[
+               {
+                  "w":480,
+                  "h":320
+               },
+               {
+                  "w":320,
+                  "h":480
+               },
+               {
+                  "w":300,
+                  "h":600
+               },
+            ],
+            "w":320,
+            "h":480,
+            "pos":7
+         },
+         "instl":1,
+         "bidfloor":3,
+         "secure":1
+      }
+   ],
+   "app":{
+      "name":"foo",
+      "bundle":"app_bundle_id",
+      "domain":"https://company_domain.com",
+      "storeurl":"https://app_store_location.com",
+      "cat":[
+         "IAB14",
+         "IAB1",
+         "IAB9",
+         "IAB12",
+         "IAB16",
+         "IAB17",
+         "IAB18",
+         "IAB20"
+      ],
+      "ver":"4.2.4",
+      "privacypolicy":1,
+      "paid":0,
+      "publisher":{
+         "name":"foo",
+         "domain":"https://company_domain.com"
+      }
+   },
+   "device":{
+      "ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4",
+      "geo":{
+         "lat":40.7089,
+         "lon":-74.0012,
+         "ipservice":3,
+         "country":"USA",
+         "city":"New York"
+      },
+      "ip":"71.125.59.151",
+      "make":"apple",
+      "model":"8",
+      "os":"iphone",
+      "osv":"4.3.2",
+      "language":"en",
+      "carrier":"Verizon",
+      "connectiontype":6,
+      "ifa":"1N1F8C2C-60D9-5000-971B-6158BD7A0E50"
+   },
+   "format":{
+      "w":780,
+      "h":1080
+   },
+   "user":{
+      "age":28,
+      "yob":1991,
+      "gender":"Male",
+      "ext": {
+	     "did_consent": 0
+      }
+   },
+   "ext":{
+      "api_key":"0b0afa7f-d884-486d-b196-47124e9e13de",
+      "session_id": "foo_bar"
+   }
+}
+```
+
+## Video Bid Request Body Example
+
+```javascript
+{
+   "imp":[
+      {
+         "video":{
+            "mimes":[
+               "video/mp4"
+            ],
+            "minduration":0,
+            "maxduration":60,
+            "protocols":[
+               2,
+               3,
+               5,
+               6
+            ],
+            "w":780,
+            "h":1080,
+            "startdelay":0,
+            "skip":0,
+            "minbitrate":1,
+            "maxbitrate":20000
+         },
+         "instl":1,
+         "bidfloor":3,
+         "secure":1
+      }
+   ],
+   "app":{
+      "name":"foo",
+      "bundle":"app_bundle_id",
+      "domain":"https://company_domain.com",
+      "storeurl":"https://app_store_location.com",
+      "cat":[
+         "IAB14",
+         "IAB1",
+         "IAB9",
+         "IAB12",
+         "IAB16",
+         "IAB17",
+         "IAB18",
+         "IAB20"
+      ],
+      "ver":"4.2.4",
+      "privacypolicy":1,
+      "paid":0,
+      "publisher":{
+         "name":"foo",
+         "domain":"https://company_domain.com"
+      }
+   },
+   "device":{
+      "ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4",
+      "geo":{
+         "lat":40.7089,
+         "lon":-74.0012,
+         "ipservice":3,
+         "country":"USA",
+         "city":"New York"
+      },
+      "ip":"71.125.59.151",
+      "make":"apple",
+      "model":"8",
+      "os":"iphone",
+      "osv":"4.3.2",
+      "language":"en",
+      "carrier":"Verizon",
+      "connectiontype":6,
+      "ifa":"1N1F8C2C-60D9-5000-971B-6158BD7A0E50"
+   },
+   "format":{
+      "w":780,
+      "h":1080
+   },
+   "user":{
+      "age":28,
+      "yob":1991,
+      "gender":"Male"
+       "ext": {
+	     "did_consent": 0
+      }
+   },
+   "ext":{
+      "api_key":"0b0afa7f-d884-486d-b196-47124e9e13de"
+      "session_id": "foo_bar"
+   }
+}
+```
+
+## Dual Static/Video Auction Bid Request Body Example
+This is a Nimbus specific example. ORTB does not allow for more than one creative object to be present in the Imp object.  However, this would mean as a publisher that you would have to construct two separate request, which would yield two very different auction.  To static allow inventory and video inventory to compete in a fair auction, we allow for one than one creative object to be submitted for a single impression. In this case we currently allow for both the `Banner object` and `Video Object` to coexist in the `Imp Object`
+
+```javascript
+{
+   "imp":[
+      {
+         "banner":{
+            "format":[
+               {
+                  "w":480,
+                  "h":320
+               },
+               {
+                  "w":320,
+                  "h":480
+               },
+               {
+                  "w":300,
+                  "h":600
+               },
+            ],
+            "bidfloor": 2.00 // Nimbus specific floor for banner
+            "w":320,
+            "h":480,
+            "pos":7
+         },
+         "video":{
+            "mimes":[
+               "video/mp4"
+            ],
+            "minduration":0,
+            "maxduration":60,
+            "protocols":[
+               2,
+               3,
+               5,
+               6
+            ],
+            "w":780,
+            "h":1080,
+            "startdelay":0,
+            "skip":0,
+            "minbitrate":1,
+            "maxbitrate":20000
+            "bidfloor": 3.00 // Nimbus specific floor for video
+         },
+         "instl":1,
+         "bidfloor":1.00, // Overall Auction Floor for hybrid auction
+         "secure":1
+      }
+   ],
+   "app":{
+      "name":"foo",
+      "bundle":"app_bundle_id",
+      "domain":"https://company_domain.com",
+      "storeurl":"https://app_store_location.com",
+      "cat":[
+         "IAB14",
+         "IAB1",
+         "IAB9",
+         "IAB12",
+         "IAB16",
+         "IAB17",
+         "IAB18",
+         "IAB20"
+      ],
+      "ver":"4.2.4",
+      "privacypolicy":1,
+      "paid":0,
+      "publisher":{
+         "name":"foo",
+         "domain":"https://company_domain.com"
+      }
+   },
+   "device":{
+      "ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4",
+      "geo":{
+         "lat":40.7089,
+         "lon":-74.0012,
+         "ipservice":3,
+         "country":"USA",
+         "city":"New York"
+      },
+      "ip":"71.125.59.151",
+      "make":"apple",
+      "model":"8",
+      "os":"iphone",
+      "osv":"4.3.2",
+      "language":"en",
+      "carrier":"Verizon",
+      "connectiontype":6,
+      "ifa":"1N1F8C2C-60D9-5000-971B-6158BD7A0E50"
+   },
+   "format":{
+      "w":780,
+      "h":1080
+   },
+   "user":{
+      "age":28,
+      "yob":1991,
+      "gender":"Male"
+       "ext": {
+	     "did_consent": 0
+      }
+   },
+   "ext":{
+      "api_key":"0b0afa7f-d884-486d-b196-47124e9e13de"
+      "session_id": "foo_bar"
+   }
+}
+```
+
+## Basic Publisher Example Response
+This response structure deviates from the ORTB response structure and is more publisher friendly. Because of the Nature of the dual auction, auction return types are needed so that the client knows how to handle rendering
+
+```javascript
+{
+    "type": "static", // indicates that the admarkup is html
+    "auction_id": "11679895-4523-440c-925a-96d4cd4c58ba", // used for tracing
+    "bid_in_cents": 0, // used for analytics
+    "content_type": "text/html; charset=utf-8", // meta information
+    "markup": "<html><body><img src=\"https://s3.amazonaws.com/nimbus.test.ads/Nimbus_testad_static_320x480.png\">\n<html>\n<img src=\"https://abepanel.timehop.com/events/track?advertiser_id=1N1F8C2C-60D9-5000-971B-6158BD7A0E50&age=28&app_platform=iphone&app_version=4.3.2&auction_id=11679895-4523-440c-925a-96d4cd4c58ba&auction_type=static&bid=0.00&city=New+York&country=USA&gender=Male&height=390&ip=71.125.59.151&key=nimbus_static_impression&language=en&lat=40.7089000&long=-74.0012000&network=test_demand&placement=&publisher=foo&user_agent=Mozilla%2F5.0+%28iPhone%3B+CPU+iPhone+OS+8_0+like+Mac+OS+X%29+AppleWebKit%2F600.1.3+%28KHTML%2C+like+Gecko%29+Version%2F8.0+Mobile%2F12A4345d+Safari%2F600.1.4&width=640\" alt=\"\" height=\"0\" width=\"0\"/></body></html>\n", // to be loaded in a webview
+    "network": "test_demand" //winning ssp/dsp
+}
+```  
+
+
+## Special Notes
+
+Regarding underscores in property names: The OpenRTB spec itself is occasionally inconsistent when it comes to underscores. Nearly all properties in the spec are lowercase, no underscored. However, there’s an Anti-patterns section int he spec that references a `private_auction` flag containing an underscore.
+The `api_key`, `facebook_app_id`, and `session_id` properties in our docs are both properties contained within Extension  objects in the spec. As such, we include underscores in those properties as an anti-pattern to enable the reader to quickly distinguish custom fields from RTB specified fields.
+We’ve seen some demand partners take this approach as well and we favored it ourselves.
