@@ -138,28 +138,28 @@ This is object normally is found with the imp[0].banner, however Nimbus requires
 
 |Atribute|Type|Description|
 |--|--|--|
-|ua |string; required |See ORTB 2.5 section 3.2.18, this **must** be a valid webview based user-agent, not a constructed one otherwise traffic will be flagged as fraud|
-|geo |object; recommended |See ORTB 2.5 section 3.2.18|
-|ip |string; required |See ORTB 2.5 section 3.2.18, this **must** be the ip on the handheld device not a server ip, if is missing the `X-Forwarded-For` header will be looked for the ip. If the body and header are missing the IP the request will fail|
-|devicetype |integer |See ORTB 2.5 section 3.2.18|
-|make |string; required|See ORTB 2.5 section 3.2.18, if `make` is ios the make should be `apple`|
-|model |string; required|See ORTB 2.5 section 3.2.18m, if the `os` is ios the model should be `iphone`|
-|os |string; required|See ORTB 2.5 section 3.2.18, this is a Nimbus + DSP requirement. os is either `android` or `ios`|
-|osv |string; recommended|See ORTB 2.5 section 3.2.18|
-|connectiontype |integer;|See ORTB 2.5 section 3.2.18|
-|ifa |string; required|See ORTB 2.5 section 3.2.18, this is also known as the advertising id|
+|ua |string; required |See ORTB 2.5 section [3.2.18][8], this **must** be a valid webview based user-agent, not a constructed one otherwise traffic will be flagged as fraud|
+|geo |object; recommended |See ORTB 2.5 section [3.2.18][8]|
+|ip |string; required |See ORTB 2.5 section [3.2.18][8], this **must** be the ip on the handheld device not a server ip, if is missing the `X-Forwarded-For` header will be looked for the ip. If the body and header are missing the IP the request will fail|
+|devicetype |integer |See ORTB 2.5 section [3.2.18][8]|
+|make |string; required|See ORTB 2.5 section [3.2.18][8], if `make` is ios the make should be `apple`|
+|model |string; required|See ORTB 2.5 section [3.2.18][8], if the `os` is ios the model should be `iphone`|
+|os |string; required|See ORTB 2.5 section [3.2.18][8], this is a Nimbus + DSP requirement. os is either `android` or `ios`|
+|osv |string; recommended|See ORTB 2.5 section [3.2.18][8]|
+|connectiontype |integer;|See ORTB 2.5 section [5.22][9]|
+|ifa |string; required|See ORTB 2.5 section [3.2.18][8], this is also known as the advertising id|
 
 ## Object: Geo
 If the Geo object is missing from the Device object, the geolocation will be determined using the ip of the device and a Geo object will be constructed from that
 
 |Atribute|Type|Description|
 |--|--|--|
-|lat |float; required |See ORTB 2.5 section 3.2.19|
-|lon |float; recommended |See ORTB 2.5 section 3.2.19|
-|type |int; recommended |See ORTB 2.5 section 3.2.19|
-|accuracy |int; recommended |See ORTB 2.5 section 3.2.19|
-|country |string; required |See ORTB 2.5 section 3.2.19|
-|city |string |See ORTB 2.5 section 3.2.19|
+|lat |float; required |See ORTB 2.5 section [3.2.19][10]|
+|lon |float; recommended |See ORTB 2.5 section [3.2.19][10]|
+|type |int; recommended |See ORTB 2.5 section [3.2.19][10]|
+|accuracy |int; recommended |See ORTB 2.5 section [3.2.19][10]|
+|country |string; required |See ORTB 2.5 section [3.2.19][10]|
+|city |string |See ORTB 2.5 section [3.2.19][10]|
 
 
 ## Object: User
@@ -504,3 +504,6 @@ We’ve seen some demand partners take this approach as well and we favored it o
 [5]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=53
 [6]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=25
 [7]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=26
+[8]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=28
+[9]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=56
+[10]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=29
