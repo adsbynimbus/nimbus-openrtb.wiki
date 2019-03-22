@@ -64,11 +64,6 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 |bidfloor |float; default 1.00 |This deviates from 2.5, this is the base auction floor, however it is best to speak to your Nimbus ad manager what a base floor should be|
 |secure |integer; default 1 |See ORTB 2.5 section [3.2.4][1]|
 
-[1]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=17
-[2]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=19
-[3]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=20
-
-
 ## Object: Banner
 **note: The height and width in the banner object is extremely important and it is not equal to the height and width of the device. Take special care as it effects the types of ads returned**
 
@@ -76,38 +71,32 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 |Atribute|Type|Description|
 |--|--|--|
 |bidfloor |float; default 2.00 |This deviates from 2.5 this is the floor for the Banner object, used because of the Nimbus dual auction setup|
-|format |object array; recommended |See ORTB 2.5 section [3.2.6][1], is an array of supported ad sizes for the placement, see the example bid request for an example|
-|w |integer |See ORTB 2.5 section [3.2.6][1], this is equal to a single supported ad size. For example for interstitial ads set to 320, rectangle banners set to 300, and for small banners set to 728|
-|h |integer |See ORTB 2.5 section [3.2.6][1] this is equal to a single supported ad size. For example for interstitial ads set to 420, rectangle banners set to 250, and for small banners set to 90|
-|pos |integer; recommended |See ORTB 2.5 section [3.2.6][1]|
-|mimes |string array; recommended; default ["text/html"] |See ORTB 2.5 section [3.2.6][1]|
-|api |integer array |See ORTB 2.5 section [3.2.6][1]|
-
-[1]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=19
+|format |object array; recommended |See ORTB 2.5 section [3.2.6][2], is an array of supported ad sizes for the placement, see the example bid request for an example|
+|w |integer |See ORTB 2.5 section [3.2.6][2], this is equal to a single supported ad size. For example for interstitial ads set to 320, rectangle banners set to 300, and for small banners set to 728|
+|h |integer |See ORTB 2.5 section [3.2.6][2] this is equal to a single supported ad size. For example for interstitial ads set to 420, rectangle banners set to 250, and for small banners set to 90|
+|pos |integer; recommended |See ORTB 2.5 section [3.2.6][2]|
+|mimes |string array; recommended; default ["text/html"] |See ORTB 2.5 section [3.2.6][2]|
+|api |integer array |See ORTB 2.5 section [3.2.6][2]|
 
 ## Object: Video
 
 |Atribute|Type|Description|
 |--|--|--|
 |bidfloor |float; default 3.00 |This deviates from 2.5 this is the floor for the Video object, used because of the Nimbus dual auction setup|
-|mimes |string array; required |See ORTB 2.5 section [3.2.7][1], example **[video/mp4]**|
-|minduration |integer; recommended; defaults 0 |See ORTB 2.5 section [3.2.7][1]|
-|maxduration |integer; recommended; defaults 60 |See ORTB 2.5 section [3.2.7][1]|
-|protocols |integer array; recommended |See ORTB 2.5 section section [5.8][2] Valid values are **[2,3,5,6]**|
-|w |integer |See ORTB 2.5 section [3.2.7][1], this is equal to the devices width|
-|h |integer |See ORTB 2.5 section [3.2.7][1], this is equal to the devices height|
-|startdelay |integer; default 0 |See ORTB 2.5 section [3.2.7][1]|
-|skip |integer |See ORTB 2.5 section [3.2.7][1]|
-|skipmin |integer; default 0 |See ORTB 2.5 section [3.2.7][1]|
-|skipafter |integer; default 0 |See ORTB 2.5 section [3.2.7][1]|
-|minbitrate |integer; recommended; default 0 |See ORTB 2.5 section [3.2.7][1]|
-|maxbitrate |integer; recommended; default 20000 |See ORTB 2.5 section [3.2.7][1]|
-|playbackmethod |integer array; recommended; default [2] |See ORTB 2.5 section [5.10][3]|
-|pos |integer; recommended |See ORTB 2.5 section [3.2.7][1]|
-
-[1]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=20
-[2]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=52
-[3]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=53
+|mimes |string array; required |See ORTB 2.5 section [3.2.7][3], example **[video/mp4]**|
+|minduration |integer; recommended; defaults 0 |See ORTB 2.5 section [3.2.7][3]|
+|maxduration |integer; recommended; defaults 60 |See ORTB 2.5 section [3.2.7][3]|
+|protocols |integer array; recommended |See ORTB 2.5 section section [5.8][4] Valid values are **[2,3,5,6]**|
+|w |integer |See ORTB 2.5 section [3.2.7][3], this is equal to the devices width|
+|h |integer |See ORTB 2.5 section [3.2.7][3], this is equal to the devices height|
+|startdelay |integer; default 0 |See ORTB 2.5 section [3.2.7][3]|
+|skip |integer |See ORTB 2.5 section [3.2.7][3]|
+|skipmin |integer; default 0 |See ORTB 2.5 section [3.2.7][3]|
+|skipafter |integer; default 0 |See ORTB 2.5 section [3.2.7][3]|
+|minbitrate |integer; recommended; default 0 |See ORTB 2.5 section [3.2.7][3]|
+|maxbitrate |integer; recommended; default 20000 |See ORTB 2.5 section [3.2.7][3]|
+|playbackmethod |integer array; recommended; default [2] |See ORTB 2.5 section [5.10][5]|
+|pos |integer; recommended |See ORTB 2.5 section [3.2.7][3]|
 
 ## Object: Format
 This is object normally is found with the imp[0].banner, however Nimbus requires that this object also be passed at the request level. `bidrequest.format`, this is to support SSPs and DSPs that use legacy (non RTB) integrations on Nimbus.  This is equal the device's height and width
@@ -507,3 +496,9 @@ This response structure deviates from the ORTB response structure and is more pu
 Regarding underscores in property names: The OpenRTB spec itself is occasionally inconsistent when it comes to underscores. Nearly all properties in the spec are lowercase, no underscored. However, there’s an Anti-patterns section int he spec that references a `private_auction` flag containing an underscore.
 The `api_key`, `facebook_app_id`, and `session_id` properties in our docs are both properties contained within Extension  objects in the spec. As such, we include underscores in those properties as an anti-pattern to enable the reader to quickly distinguish custom fields from RTB specified fields.
 We’ve seen some demand partners take this approach as well and we favored it ourselves.
+
+[1]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=17
+[2]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=19
+[3]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=20
+[4]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=52
+[5]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=53
