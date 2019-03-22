@@ -87,7 +87,7 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 |mimes |string array; required |See ORTB 2.5 section [3.2.7][1], example **[video/mp4]**|
 |minduration |integer; recommended; defaults 0 |See ORTB 2.5 section [3.2.7][1]|
 |maxduration |integer; recommended; defaults 60 |See ORTB 2.5 section [3.2.7][1]|
-|protocols |integer array; recommended |See ORTB 2.5 section [3.2.7][1] example **[2,3,4,5]** which means include vast version 2 and 3 inline and wrapped|
+|protocols |integer array; recommended |See ORTB 2.5 section section [5.8][2] Valid values are **[2,3,5,6]**|
 |w |integer |See ORTB 2.5 section [3.2.7][1], this is equal to the devices width|
 |h |integer |See ORTB 2.5 section [3.2.7][1], this is equal to the devices height|
 |startdelay |integer; default 0 |See ORTB 2.5 section [3.2.7][1]|
@@ -96,10 +96,12 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 |skipafter |integer; default 0 |See ORTB 2.5 section [3.2.7][1]|
 |minbitrate |integer; recommended; default 0 |See ORTB 2.5 section [3.2.7][1]|
 |maxbitrate |integer; recommended; default 20000 |See ORTB 2.5 section [3.2.7][1]|
-|playbackmethod |integer array; recommended; default [2] |See ORTB 2.5 section 5.10|
+|playbackmethod |integer array; recommended; default [2] |See ORTB 2.5 section [5.10][3]|
 |pos |integer; recommended |See ORTB 2.5 section [3.2.7][1]|
 
 [1]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=20
+[2]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=52
+[3]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=53
 
 ## Object: Format
 This is object normally is found with the imp[0].banner, however Nimbus requires that this object also be passed at the request level. `bidrequest.format`, this is to support SSPs and DSPs that use legacy (non RTB) integrations on Nimbus.  This is equal the device's height and width
