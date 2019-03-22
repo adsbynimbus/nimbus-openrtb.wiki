@@ -110,22 +110,22 @@ This is object normally is found with the imp[0].banner, however Nimbus requires
 
 |Atribute|Type|Description|
 |--|--|--|
-|name |string; required |See ORTB 2.5 section 3.2.13|
-|bundle |string; required |See ORTB 2.5 section 3.2.13, please ask your ad manager for details around passing the proper bundle to avoid fraud|
-|domain |string; required |See ORTB 2.5 section 3.2.13|
-|storeurl |string; required |See ORTB 2.5 section 3.2.13|
-|cat |string array; required |See ORTB 2.5 section 3.2.13|
-|paid |int; recommended |See ORTB 2.5 section 3.2.13|
-|publisher |object; recommended |See ORTB 2.5 section 3.2.13, **if working with Facebook **|
+|name |string; required |See ORTB 2.5 section [3.2.14][6]|
+|bundle |string; required |See ORTB 2.5 section [3.2.14][6], please ask your ad manager for details around passing the proper bundle to avoid fraud|
+|domain |string; required |See ORTB 2.5 section [3.2.14][6]|
+|storeurl |string; required |See ORTB 2.5 section [3.2.14][6]|
+|cat |string array; required |See ORTB 2.5 section [3.2.14][6]|
+|paid |int; recommended |See ORTB 2.5 section [3.2.14][6]|
+|publisher |object; recommended |See ORTB 2.5 section [3.2.14][6], **if working with Facebook **|
 
 ## Object: Publisher
 
 |Atribute|Type|Description|
 |--|--|--|
-|name |string; recommended |See ORTB 2.5 section 3.2.13|
-|domain |string; recommended |See ORTB 2.5 section 3.2.13|
-|cat |string array; recommended |See ORTB 2.5 section 3.2.13|
-|ext |object; optional |See ORTB 2.5 section 3.2.13|
+|name |string; recommended |See ORTB 2.5 section [3.2.15][7]|
+|domain |string; recommended |See ORTB 2.5 section [3.2.15][7]|
+|cat |string array; recommended |See ORTB 2.5 section [3.2.15][7]|
+|ext |object; optional |See ORTB 2.5 section [3.2.15][7]|
 
 ## Object: Ext (Publisher extension object)
 
@@ -502,3 +502,5 @@ We’ve seen some demand partners take this approach as well and we favored it o
 [3]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=20
 [4]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=52
 [5]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=53
+[6]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=25
+[7]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=26
