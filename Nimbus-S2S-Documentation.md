@@ -56,13 +56,17 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 
 |Atribute|Type|Description|
 |--|--|--|
-|banner |object; optional |See ORTB 2.5 section 3.2.6|
-|video |object; optional |See ORTB 2.5 section 3.2.7|
-|displaymanager |string; |See ORTB 2.5 section 3.2.4|
-|displaymanagerserver |string; |See ORTB 2.5 section 3.2.4|
-|instl |integer; default 0 |See ORTB 2.5 section 3.2.4|
+|banner |object; optional |See ORTB 2.5 section [3.2.6][2]|
+|video |object; optional |See ORTB 2.5 section [3.2.7][3]|
+|displaymanager |string; |See ORTB 2.5 section [3.2.4][1]|
+|displaymanagerserver |string; |See ORTB 2.5 section [3.2.4][1]|
+|instl |integer; default 0 |See ORTB 2.5 section [3.2.4][1]|
 |bidfloor |float; default 1.00 |This deviates from 2.5, this is the base auction floor, however it is best to speak to your Nimbus ad manager what a base floor should be|
-|secure |integer; default 1 |See ORTB 2.5 section 3.2.4|
+|secure |integer; default 1 |See ORTB 2.5 section [3.2.4][1]|
+
+[1]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=17
+[2]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=19
+[3]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=20
 
 
 ## Object: Banner
@@ -72,12 +76,14 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 |Atribute|Type|Description|
 |--|--|--|
 |bidfloor |float; default 2.00 |This deviates from 2.5 this is the floor for the Banner object, used because of the Nimbus dual auction setup|
-|format |object array; recommended |See ORTB 2.5 section 3.2.6, is an array of supported ad sizes for the placement, see the example bid request for an example|
-|w |integer |See ORTB 2.5 section 3.2.6, this is equal to a single supported ad size. For example for interstitial ads set to 320, rectangle banners set to 300, and for small banners set to 728|
-|h |integer |See ORTB 2.5 section 3.2.6 this is equal to a single supported ad size. For example for interstitial ads set to 420, rectangle banners set to 250, and for small banners set to 90|
-|pos |integer; recommended |See ORTB 2.5 section 3.2.6|
-|mimes |string array; recommended; default ["text/html"] |See ORTB 2.5 section 3.2.6|
-|api |integer array |See ORTB 2.5 section 3.2.6|
+|format |object array; recommended |See ORTB 2.5 section [3.2.6][1], is an array of supported ad sizes for the placement, see the example bid request for an example|
+|w |integer |See ORTB 2.5 section [3.2.6][1], this is equal to a single supported ad size. For example for interstitial ads set to 320, rectangle banners set to 300, and for small banners set to 728|
+|h |integer |See ORTB 2.5 section [3.2.6][1] this is equal to a single supported ad size. For example for interstitial ads set to 420, rectangle banners set to 250, and for small banners set to 90|
+|pos |integer; recommended |See ORTB 2.5 section [3.2.6][1]|
+|mimes |string array; recommended; default ["text/html"] |See ORTB 2.5 section [3.2.6][1]|
+|api |integer array |See ORTB 2.5 section [3.2.6][1]|
+
+[1]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=19
 
 ## Object: Video
 
