@@ -142,7 +142,7 @@ This is object normally is found with the imp[0].banner, however Nimbus requires
 |geo |object; recommended |See ORTB 2.5 section [3.2.18][8]|
 |ip |string; required |See ORTB 2.5 section [3.2.18][8], this **must** be the ip on the handheld device not a server ip, if is missing the `X-Forwarded-For` header will be looked for the ip. If the body and header are missing the IP the request will fail|
 |devicetype |integer |See ORTB 2.5 section [3.2.18][8]|
-|make |string; required|See ORTB 2.5 section [3.2.18][8], if `make` is ios the make should be `apple`|
+|make |string; required|See ORTB 2.5 section [3.2.18][8], if `os` is ios the make should be `apple`; if the `os` is android the make should be `android`|
 |model |string; required|See ORTB 2.5 section [3.2.18][8], if the `os` is ios the model should be `iphone`|
 |os |string; required|See ORTB 2.5 section [3.2.18][8], this is a Nimbus + DSP requirement. os is either `android` or `ios`|
 |osv |string; recommended|See ORTB 2.5 section [3.2.18][8]|
