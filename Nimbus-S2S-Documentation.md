@@ -223,90 +223,95 @@ If the Geo object is missing from the Device object, the geolocation will be det
 
 ```javascript
 {
-   "imp":[
-      {
-         "banner":{
-            "format":[
-               {
-                  "w":480,
-                  "h":320
-               },
-               {
-                  "w":320,
-                  "h":480
-               },
-               {
-                  "w":300,
-                  "h":600
-               },
-            ],
-            "w":320,
-            "h":480,
-            "pos":7
-         },
-         "instl":1,
-         "bidfloor":3,
-         "secure":1
-      }
-   ],
-   "app":{
-      "name":"foo",
-      "bundle":"app_bundle_id",
-      "domain":"https://company_domain.com",
-      "storeurl":"https://app_store_location.com",
-      "cat":[
-         "IAB14",
-         "IAB1",
-         "IAB9",
-         "IAB12",
-         "IAB16",
-         "IAB17",
-         "IAB18",
-         "IAB20"
-      ],
-      "ver":"4.2.4",
-      "privacypolicy":1,
-      "paid":0,
-      "publisher":{
-         "name":"foo",
-         "domain":"https://company_domain.com"
-      }
+ "imp": [
+  {
+   "banner": {
+    "format": [
+     {
+      "w": 480,
+      "h": 320
+     },
+     {
+      "w": 320,
+      "h": 480
+     },
+     {
+      "w": 300,
+      "h": 600
+     }
+    ],
+    "w": 320,
+    "h": 480,
+    "pos": 7
    },
-   "device":{
-      "ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4",
-      "geo":{
-         "lat":40.7089,
-         "lon":-74.0012,
-         "ipservice":3,
-         "country":"USA",
-         "city":"New York"
-      },
-      "ip":"71.125.59.151",
-      "make":"apple",
-      "model":"8",
-      "os":"iphone",
-      "osv":"4.3.2",
-      "language":"en",
-      "carrier":"Verizon",
-      "connectiontype":6,
-      "ifa":"1N1F8C2C-60D9-5000-971B-6158BD7A0E50"
-   },
-   "format":{
-      "w":780,
-      "h":1080
-   },
-   "user":{
-      "age":28,
-      "yob":1991,
-      "gender":"Male",
-      "ext": {
-	     "did_consent": 0
-      }
-   },
-   "ext":{
-      "api_key":"0b0afa7f-d884-486d-b196-47124e9e13de",
-      "session_id": "foo_bar"
+   "instl": 1,
+   "bidfloor": 3,
+   "secure": 1,
+   "ext": {
+    "position": "Above the fold"
    }
+  }
+ ],
+ "app": {
+  "name": "foo",
+  "bundle": "app_bundle_id",
+  "domain": "https://company_domain.com",
+  "storeurl": "https://app_store_location.com",
+  "cat": [
+   "IAB14",
+   "IAB1",
+   "IAB9",
+   "IAB12",
+   "IAB16",
+   "IAB17",
+   "IAB18",
+   "IAB20"
+  ],
+  "ver": "4.2.4",
+  "privacypolicy": 1,
+  "paid": 0,
+  "publisher": {
+   "name": "foo",
+   "domain": "https://company_domain.com"
+  }
+ },
+ "device": {
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4",
+  "geo": {
+   "lat": 40.7089,
+   "lon": -74.0012,
+   "ipservice": 3,
+   "country": "USA",
+   "city": "New York"
+  },
+  "dnt": 0,
+  "lmt": 0,
+  "ip": "71.125.59.151",
+  "make": "apple",
+  "model": "8",
+  "os": "iphone",
+  "osv": "4.3.2",
+  "language": "en",
+  "carrier": "Verizon",
+  "connectiontype": 6,
+  "ifa": "1N1F8C2C-60D9-5000-971B-6158BD7A0E50"
+ },
+ "format": {
+  "w": 780,
+  "h": 1080
+ },
+ "user": {
+  "age": 28,
+  "yob": 1991,
+  "gender": "male",
+ },
+ "regs": {
+  "coppa": 0,
+ },
+ "ext": {
+  "api_key": "0b0afa7f-d884-486d-b196-47124e9e13de",
+  "session_id": "unique_session_id"
+ }
 }
 ```
 
@@ -314,90 +319,95 @@ If the Geo object is missing from the Device object, the geolocation will be det
 
 ```javascript
 {
-   "imp":[
-      {
-         "video":{
-            "mimes":[
-               "video/mp4"
-            ],
-            "minduration":0,
-            "maxduration":60,
-            "protocols":[
-               2,
-               3,
-               5,
-               6
-            ],
-            "w":780,
-            "h":1080,
-            "startdelay":0,
-            "skip":0,
-            "minbitrate":1,
-            "maxbitrate":20000
-         },
-         "instl":1,
-         "bidfloor":3,
-         "secure":1
-      }
-   ],
-   "app":{
-      "name":"foo",
-      "bundle":"app_bundle_id",
-      "domain":"https://company_domain.com",
-      "storeurl":"https://app_store_location.com",
-      "cat":[
-         "IAB14",
-         "IAB1",
-         "IAB9",
-         "IAB12",
-         "IAB16",
-         "IAB17",
-         "IAB18",
-         "IAB20"
-      ],
-      "ver":"4.2.4",
-      "privacypolicy":1,
-      "paid":0,
-      "publisher":{
-         "name":"foo",
-         "domain":"https://company_domain.com"
-      }
+ "imp": [
+  {
+   "video": {
+    "mimes": [
+     "video/mp4"
+    ],
+    "minduration": 0,
+    "maxduration": 60,
+    "protocols": [
+     2,
+     3,
+     5,
+     6
+    ],
+    "w": 780,
+    "h": 1080,
+    "startdelay": 0,
+    "skip": 0,
+    "minbitrate": 1,
+    "maxbitrate": 20000
    },
-   "device":{
-      "ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4",
-      "geo":{
-         "lat":40.7089,
-         "lon":-74.0012,
-         "ipservice":3,
-         "country":"USA",
-         "city":"New York"
-      },
-      "ip":"71.125.59.151",
-      "make":"apple",
-      "model":"8",
-      "os":"iphone",
-      "osv":"4.3.2",
-      "language":"en",
-      "carrier":"Verizon",
-      "connectiontype":6,
-      "ifa":"1N1F8C2C-60D9-5000-971B-6158BD7A0E50"
-   },
-   "format":{
-      "w":780,
-      "h":1080
-   },
-   "user":{
-      "age":28,
-      "yob":1991,
-      "gender":"Male"
-       "ext": {
-	     "did_consent": 0
-      }
-   },
-   "ext":{
-      "api_key":"0b0afa7f-d884-486d-b196-47124e9e13de"
-      "session_id": "foo_bar"
+   "instl": 1,
+   "bidfloor": 3,
+   "secure": 1,
+   "ext": {
+    "position": "Above the fold"
    }
+  }
+ ],
+ "app": {
+  "name": "foo",
+  "bundle": "app_bundle_id",
+  "domain": "https://company_domain.com",
+  "storeurl": "https://app_store_location.com",
+  "cat": [
+   "IAB14",
+   "IAB1",
+   "IAB9",
+   "IAB12",
+   "IAB16",
+   "IAB17",
+   "IAB18",
+   "IAB20"
+  ],
+  "ver": "4.2.4",
+  "privacypolicy": 1,
+  "paid": 0,
+  "publisher": {
+   "name": "foo",
+   "domain": "https://company_domain.com"
+  }
+ },
+ "device": {
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4",
+  "geo": {
+   "lat": 40.7089,
+   "lon": -74.0012,
+   "ipservice": 3,
+   "country": "USA",
+   "city": "New York"
+  },
+  "dnt": 0,
+  "lmt": 0,
+  "ip": "71.125.59.151",
+  "make": "apple",
+  "model": "8",
+  "os": "iphone",
+  "osv": "4.3.2",
+  "language": "en",
+  "carrier": "Verizon",
+  "connectiontype": 6,
+  "ifa": "1N1F8C2C-60D9-5000-971B-6158BD7A0E50"
+ },
+ "format": {
+  "w": 780,
+  "h": 1080
+ },
+ "user": {
+  "age": 28,
+  "yob": 1991,
+  "gender": "male",
+ },
+ "regs": {
+  "coppa": 0,
+ },
+ "ext": {
+  "api_key": "0b0afa7f-d884-486d-b196-47124e9e13de",
+  "session_id": "unique_session_id"
+ }
 }
 ```
 
@@ -406,113 +416,138 @@ This is a Nimbus specific example. ORTB does not allow for more than one creativ
 
 ```javascript
 {
-   "imp":[
-      {
-         "banner":{
-            "format":[
-               {
-                  "w":480,
-                  "h":320
-               },
-               {
-                  "w":320,
-                  "h":480
-               },
-               {
-                  "w":300,
-                  "h":600
-               },
-            ],
-            "bidfloor": 2.00 // Nimbus specific floor for banner
-            "w":320,
-            "h":480,
-            "pos":7
-         },
-         "video":{
-            "mimes":[
-               "video/mp4"
-            ],
-            "minduration":0,
-            "maxduration":60,
-            "protocols":[
-               2,
-               3,
-               5,
-               6
-            ],
-            "w":780,
-            "h":1080,
-            "startdelay":0,
-            "skip":0,
-            "minbitrate":1,
-            "maxbitrate":20000
-            "bidfloor": 3.00 // Nimbus specific floor for video
-         },
-         "instl":1,
-         "bidfloor":1.00, // Overall Auction Floor for hybrid auction
-         "secure":1
-      }
-   ],
-   "app":{
-      "name":"foo",
-      "bundle":"app_bundle_id",
-      "domain":"https://company_domain.com",
-      "storeurl":"https://app_store_location.com",
-      "cat":[
-         "IAB14",
-         "IAB1",
-         "IAB9",
-         "IAB12",
-         "IAB16",
-         "IAB17",
-         "IAB18",
-         "IAB20"
-      ],
-      "ver":"4.2.4",
-      "privacypolicy":1,
-      "paid":0,
-      "publisher":{
-         "name":"foo",
-         "domain":"https://company_domain.com"
-      }
+ "imp": [
+  {
+   "banner": {
+    "format": [
+     {
+      "w": 480,
+      "h": 320
+     },
+     {
+      "w": 320,
+      "h": 480
+     },
+     {
+      "w": 300,
+      "h": 600
+     }
+    ],
+    "w": 320,
+    "h": 480,
+    "pos": 7
    },
-   "device":{
-      "ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4",
-      "geo":{
-         "lat":40.7089,
-         "lon":-74.0012,
-         "ipservice":3,
-         "country":"USA",
-         "city":"New York"
-      },
-      "ip":"71.125.59.151",
-      "make":"apple",
-      "model":"8",
-      "os":"iphone",
-      "osv":"4.3.2",
-      "language":"en",
-      "carrier":"Verizon",
-      "connectiontype":6,
-      "ifa":"1N1F8C2C-60D9-5000-971B-6158BD7A0E50"
+   "video": {
+    "mimes": [
+     "video/mp4"
+    ],
+    "minduration": 0,
+    "maxduration": 60,
+    "protocols": [
+     2,
+     3,
+     5,
+     6
+    ],
+    "w": 780,
+    "h": 1080,
+    "startdelay": 0,
+    "skip": 0,
+    "minbitrate": 1,
+    "maxbitrate": 20000
    },
-   "format":{
-      "w":780,
-      "h":1080
-   },
-   "user":{
-      "age":28,
-      "yob":1991,
-      "gender":"Male"
-       "ext": {
-	     "did_consent": 0
-      }
-   },
-   "ext":{
-      "api_key":"0b0afa7f-d884-486d-b196-47124e9e13de"
-      "session_id": "foo_bar"
+   "instl": 1,
+   "bidfloor": 3,
+   "secure": 1,
+   "ext": {
+    "position": "Above the fold"
    }
+  }
+ ],
+ "app": {
+  "name": "foo",
+  "bundle": "app_bundle_id",
+  "domain": "https://company_domain.com",
+  "storeurl": "https://app_store_location.com",
+  "cat": [
+   "IAB14",
+   "IAB1",
+   "IAB9",
+   "IAB12",
+   "IAB16",
+   "IAB17",
+   "IAB18",
+   "IAB20"
+  ],
+  "ver": "4.2.4",
+  "privacypolicy": 1,
+  "paid": 0,
+  "publisher": {
+   "name": "foo",
+   "domain": "https://company_domain.com"
+  }
+ },
+ "device": {
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4",
+  "geo": {
+   "lat": 40.7089,
+   "lon": -74.0012,
+   "ipservice": 3,
+   "country": "USA",
+   "city": "New York"
+  },
+  "dnt": 0,
+  "lmt": 0,
+  "ip": "71.125.59.151",
+  "make": "apple",
+  "model": "8",
+  "os": "iphone",
+  "osv": "4.3.2",
+  "language": "en",
+  "carrier": "Verizon",
+  "connectiontype": 6,
+  "ifa": "1N1F8C2C-60D9-5000-971B-6158BD7A0E50"
+ },
+ "format": {
+  "w": 780,
+  "h": 1080
+ },
+ "user": {
+  "age": 28,
+  "yob": 1991,
+  "gender": "male",
+ },
+ "regs": {
+  "coppa": 0,
+ },
+ "ext": {
+  "api_key": "0b0afa7f-d884-486d-b196-47124e9e13de",
+  "session_id": "unique_session_id"
+ }
 }
 ```
+
+## Bid Response Object
+
+|Atribute|Type|Description|
+|--|--|--|
+|type |string; required |allows a publisher to quickly know if this is VAST video, HTML banner, or Native|
+|auction_id |string; required |is a Nimbus trace id|
+|bid_in_cents |int; required |the winning bid value in cents to avoid float math loss|
+|content_type |int; optional |meta data about the ad markup|
+|height |int; optional |height meta data about the asset|
+|width |int; optional |width meta data about the asset|
+|markup |string; required |markup containing the asset to render|
+|network |string; required |winning demand source|
+|trackers |Trackers (object); optional |provides additional trackers that must be handled by the client, used for Native display such as Facebook|
+|placement_id |string; required |provides additional information about the network's winning line item. Used with legacy demand sources|
+
+## Bid Trackers Object
+
+|Atribute|Type|Description|
+|--|--|--|
+|type |string; required |allows a publisher to quickly know if this is VAST video, HTML banner, or Native|
+|impression_trackers |string array; required |provides a list of trackers that the client has to fire as a callback event to rendering the ad successfully|
 
 ## Basic Publisher Example Response
 This response structure deviates from the ORTB response structure and is more publisher friendly. Because of the Nature of the dual auction, auction return types are needed so that the client knows how to handle rendering
@@ -523,6 +558,8 @@ This response structure deviates from the ORTB response structure and is more pu
     "auction_id": "11679895-4523-440c-925a-96d4cd4c58ba", // used for tracing
     "bid_in_cents": 0, // used for analytics
     "content_type": "text/html; charset=utf-8", // meta information
+    "height": 480,
+    "width": 320,
     "markup": "<html><body><img src=\"https://s3.amazonaws.com/nimbus.test.ads/Nimbus_testad_static_320x480.png\">\n<html>\n<img src=\"https://abepanel.timehop.com/events/track?advertiser_id=1N1F8C2C-60D9-5000-971B-6158BD7A0E50&age=28&app_platform=iphone&app_version=4.3.2&auction_id=11679895-4523-440c-925a-96d4cd4c58ba&auction_type=static&bid=0.00&city=New+York&country=USA&gender=Male&height=390&ip=71.125.59.151&key=nimbus_static_impression&language=en&lat=40.7089000&long=-74.0012000&network=test_demand&placement=&publisher=foo&user_agent=Mozilla%2F5.0+%28iPhone%3B+CPU+iPhone+OS+8_0+like+Mac+OS+X%29+AppleWebKit%2F600.1.3+%28KHTML%2C+like+Gecko%29+Version%2F8.0+Mobile%2F12A4345d+Safari%2F600.1.4&width=640\" alt=\"\" height=\"0\" width=\"0\"/></body></html>\n", // to be loaded in a webview
     "network": "test_demand" //winning ssp/dsp
 }
