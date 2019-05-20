@@ -1,3 +1,4 @@
+
 # Nimbus Publisher API Documentation (beta)
 
 
@@ -60,12 +61,34 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 |video |object; optional |See ORTB 2.5 section [3.2.7][3]|
 |displaymanager |string; |See ORTB 2.5 section [3.2.4][1]|
 |displaymanagerserver |string; |See ORTB 2.5 section [3.2.4][1]|
-|instl |integer; default 0 |See ORTB 2.5 section [3.2.4][1]|
+|instl |integer; default 0 |See ORTB 2.5 section [3.2.4][1] recommended if using Banner Adsizes 320x480 or 480x320|
 |bidfloor |float; default 1.00 |This deviates from 2.5, this is the base auction floor, however it is best to speak to your Nimbus ad manager what a base floor should be|
 |secure |integer; default 1 |See ORTB 2.5 section [3.2.4][1]|
 
+## Object: Ext (Imp extension object)
+|Atribute|Type|Description|
+|--|--|--|
+|position |string; recommended |Adds meta about the impression. It allows a publisher to track performance by naming their ad slot for the impression |
+
+
+
 ## Object: Banner
 **note: The height and width in the banner object is extremely important and it is not equal to the height and width of the device. Take special care as it effects the types of ads returned**
+
+Acceptable ad sizes for `Banner.h` and `Banner.w` 
+
+|Canonical Name| Size (WxH)|
+|--|--|
+|Banner300x50| 300x50|
+|Banner320x50| 320x50|
+|Interstitial Portrait| 320x480|
+|Interstitial Landscape| 480x320|
+|HalfScreen| 300x600|
+|LetterBox| 300x250|
+|LeaderBoard| 728x90|
+
+The Interstitial ad size type is special. If  **Interstitial Portrait** or **Interstitial Landscape** landscape sizes are submitted in the Banner request, the `Banner.Format` array will be used to allow for additional ad sizes to fill the full screen placement. This is a great way to increase fill, by allowing additional demand for the same placement. 
+If any other size from the above table is submitted Nimbus will ensure ONLY that ad size is returned in the response. 
 
 
 |Atribute|Type|Description|
@@ -90,7 +113,7 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 |w |integer |See ORTB 2.5 section [3.2.7][3], this is equal to the devices width|
 |h |integer |See ORTB 2.5 section [3.2.7][3], this is equal to the devices height|
 |startdelay |integer; default 0 |See ORTB 2.5 section [3.2.7][3]|
-|skip |integer |See ORTB 2.5 section [3.2.7][3]|
+|skip |integer; default 0 |See ORTB 2.5 section [3.2.7][3]|
 |skipmin |integer; default 0 |See ORTB 2.5 section [3.2.7][3]|
 |skipafter |integer; default 0 |See ORTB 2.5 section [3.2.7][3]|
 |minbitrate |integer; recommended; default 0 |See ORTB 2.5 section [3.2.7][3]|
@@ -114,7 +137,7 @@ This is object normally is found with the imp[0].banner, however Nimbus requires
 |bundle |string; required |See ORTB 2.5 section [3.2.14][6], please ask your ad manager for details around passing the proper bundle to avoid fraud|
 |domain |string; required |See ORTB 2.5 section [3.2.14][6]|
 |storeurl |string; required |See ORTB 2.5 section [3.2.14][6]|
-|cat |string array; required |See ORTB 2.5 section [3.2.14][6]|
+|cat |string array; recommended |See ORTB 2.5 section [3.2.14][6]|
 |paid |int; recommended |See ORTB 2.5 section [3.2.14][6]|
 |publisher |object; recommended |See ORTB 2.5 section [3.2.14][6], **if working with Facebook **|
 
@@ -132,6 +155,21 @@ This is object normally is found with the imp[0].banner, however Nimbus requires
 |Atribute|Type|Description|
 |--|--|--|
 |facebook_app_id |string; optional |Needed if integrated with facebook demand and to run them in the auction, this is equal your facebook app id|
+|aps |APS (object); optional |Needed if integrated with amazon's APS demand|
+
+## Object: APS
+
+The APS data structure is gotten from a proper invocation of the APS SDK. This information is passed to Nimbus
+so that it can include APS in an agnostic fair auction. Nimbus will return the APS markup in the bid response if APS wins the auction.
+
+|Atribute|Type|Description|
+|--|--|--|
+|amzn_b |string array; recommended |Data from the Response from the APS SDK|
+|amzn_h |string array; recommended |Data from the Response from the APS SDK|
+|amznp |string array; recommended |Data from the Response from the APS SDK|
+|amznrdr|string array; recommended |Data from the Response from the APS SDK|
+|amznslots|string array; recommended |Data from the Response from the APS SDK|
+|dc|string array; recommended |Data from the Response from the APS SDK|
 
 
 ## Object: Device
@@ -145,7 +183,7 @@ This is object normally is found with the imp[0].banner, however Nimbus requires
 |make |string; required|See ORTB 2.5 section [3.2.18][8], if `os` is ios the make should be `apple`; if the `os` is android the make should be `android`|
 |model |string; required|See ORTB 2.5 section [3.2.18][8], if the `os` is ios the model should be `iphone`|
 |os |string; required|See ORTB 2.5 section [3.2.18][8], this is a Nimbus + DSP requirement. os is either `android` or `ios`|
-|osv |string; recommended|See ORTB 2.5 section [3.2.18][8]|
+|osv |string; recommended|See ORTB 2.5 section [3.2.18][8], **if this field is missing certain DSP buyers will not buy your inventory**|
 |connectiontype |integer;|See ORTB 2.5 section [5.22][9]|
 |ifa |string; required|See ORTB 2.5 section [3.2.18][8], this is also known as the advertising id|
 
