@@ -164,12 +164,12 @@ so that it can include APS in an agnostic fair auction. Nimbus will return the A
 
 |Atribute|Type|Description|
 |--|--|--|
-|amzn_b |string array; recommended |Data from the Response from the APS SDK|
-|amzn_h |string array; recommended |Data from the Response from the APS SDK|
-|amznp |string array; recommended |Data from the Response from the APS SDK|
-|amznrdr|string array; recommended |Data from the Response from the APS SDK|
-|amznslots|string array; recommended |Data from the Response from the APS SDK|
-|dc|string array; recommended |Data from the Response from the APS SDK|
+|amzn_b |string array; required |Data from the Response from the APS SDK|
+|amzn_h |string array; required |Data from the Response from the APS SDK|
+|amznp |string array; required |Data from the Response from the APS SDK|
+|amznrdr|string array; required |Data from the Response from the APS SDK|
+|amznslots|string array; required |Data from the Response from the APS SDK|
+|dc|string array; required |Data from the Response from the APS SDK|
 
 
 ## Object: Device
