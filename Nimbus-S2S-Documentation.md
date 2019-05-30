@@ -71,7 +71,6 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 |position |string; recommended |Adds meta about the impression. It allows a publisher to track performance by naming their ad slot for the impression |
 |facebook_app_id |string; optional |Needed if integrated with facebook demand and to run them in the auction, this is equal your facebook app id|
 |aps |APS (object); optional |Needed if integrated with amazon's APS demand|
-|google_id|Google bid id|Needed if integrated with Google's demand|
 
 ## Object: Banner
 **note: The height and width in the banner object is extremely important and it is not equal to the height and width of the device. Take special care as it effects the types of ads returned**
