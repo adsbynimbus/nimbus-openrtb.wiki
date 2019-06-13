@@ -68,7 +68,7 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 ## Object: Ext (Imp extension object)
 |Atribute|Type|Description|
 |--|--|--|
-|position |string; recommended |Adds meta about the impression. It allows a publisher to track performance by naming their ad slot for the impression |
+|position |string; required |Adds meta about the impression. It allows a publisher to track performance by naming their ad slot for the impression |
 |facebook_app_id |string; optional |Needed if integrated with facebook demand and to run them in the auction, this is equal your facebook app id|
 |aps |APS (object); optional |Needed if integrated with amazon's APS demand|
 
