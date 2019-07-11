@@ -1,4 +1,5 @@
 
+
 # Nimbus Publisher API Documentation (beta)
 
 
@@ -70,7 +71,7 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 |--|--|--|
 |position |string; required |Adds meta about the impression. It allows a publisher to track performance by naming their ad slot for the impression |
 |facebook_app_id |string; optional |Needed if integrated with facebook demand and to run them in the auction, this is equal your facebook app id|
-|aps |APS (object); optional |Needed if integrated with amazon's APS demand|
+|aps |[]APS (object); optional |Needed if integrated with amazon's APS demand|
 
 ## Object: Banner
 **note: The height and width in the banner object is extremely important and it is not equal to the height and width of the device. Take special care as it effects the types of ads returned**
@@ -158,6 +159,7 @@ so that it can include APS in an agnostic fair auction. Nimbus will return the A
 |--|--|--|
 |amzn_b |string array; required |Data from the Response from the APS SDK|
 |amzn_h |string array; required |Data from the Response from the APS SDK|
+|amzn_vid |string array; required |Data from the Response from the APS SDK|
 |amznp |string array; required |Data from the Response from the APS SDK|
 |amznrdr|string array; required |Data from the Response from the APS SDK|
 |amznslots|string array; required |Data from the Response from the APS SDK|
