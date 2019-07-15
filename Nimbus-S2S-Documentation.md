@@ -1,22 +1,22 @@
-
-
 # Nimbus Publisher API Documentation (beta)
-
 
 The Nimbus ad server is Open Real-Time Bidding ([ORTB](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf)) version 2.5 compliant, however please review below as the spec has been optimized for communication performance around the Nimbus specific hybrid auctions.
 
-Endpoint: https://[ask_project_manager].adsbynimbus.com/rta/v1
+Endpoint: <https://[ask_project_manager].adsbynimbus.com/rta/v1>
 Method: **POST**
 
 ## Request Headers
-The following headers are **required** with the request:
- - Content-Type: application/json
- - x-openrtb-version: 2.5
- 
-It is also suggested that the following headers are also sent along with the request
- - Content-Encoding: gzip
 
-**Note:** Nimbus is http/2 compatible and it is also recommend to use http/2 if possible 
+The following headers are **required** with the request:
+
+- Content-Type: application/json
+- x-openrtb-version: 2.5
+
+It is also suggested that the following headers are also sent along with the request
+
+- Content-Encoding: gzip
+
+**Note:** Nimbus is http/2 compatible and it is also recommend to use http/2 if possible
 
 ## Object: BidRequest
 
@@ -30,9 +30,11 @@ It is also suggested that the following headers are also sent along with the req
 |test |integer; default 0 |Indicator of test mode in which auctions are not billable, where 0 = live mode, 1 = test mode|
 |tmax |integer; default 500 |See ORTB 2.5 section 3.2.1|
 |regs |object; recommended |See ORTB 2.5 section 3.2.1|
+|source |object; |Source object is needed if using the OM SDK|
 |ext |object; required |Nimbus specific extension needed for authentication validation|
 
 ## Object: Ext (BidRequest extension object)
+
 |Atribute|Type|Description|
 |--|--|--|
 |api_key |string; required |Needed to validate the request to Nimbus, please ask your ad manager for this key|
@@ -46,15 +48,15 @@ It is also suggested that the following headers are also sent along with the req
 |ext |object; recommended|See ORTB 2.5 section 3.2.3, to be GDPR compliant, the consent value is passed in this extension|
 
 ## Object: Ext (Regs extension object)
+
 |Atribute|Type|Description|
 |--|--|--|
 |gdpr |integer; default 0 |See section [gdpr compliance documentation](https://iabtechlab.com/wp-content/uploads/2018/02/OpenRTB_Advisory_GDPR_2018-02.pdf)
 
 ## Object: Imp
 
-The impression object has been modified from the ORTB specification.  Nimbus allows for both the Banner object and Video object to be present in the same Imp object. This is to allow for dual auctions to be triggered on the Nimbus ad server, where both static inventory and video inventory are part of the same auction. This removes the need to make two separate calls to Nimbus. 
+The impression object has been modified from the ORTB specification.  Nimbus allows for both the Banner object and Video object to be present in the same Imp object. This is to allow for dual auctions to be triggered on the Nimbus ad server, where both static inventory and video inventory are part of the same auction. This removes the need to make two separate calls to Nimbus.
 **note: While  both the banner object and video object are optional, at least 1 must be present in the request**
-
 
 |Atribute|Type|Description|
 |--|--|--|
@@ -67,6 +69,7 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 |secure |integer; default 1 |See ORTB 2.5 section [3.2.4][1]|
 
 ## Object: Ext (Imp extension object)
+
 |Atribute|Type|Description|
 |--|--|--|
 |position |string; required |Adds meta about the impression. It allows a publisher to track performance by naming their ad slot for the impression |
@@ -74,9 +77,9 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 |aps |[]APS (object); optional |Needed if integrated with amazon's APS demand|
 
 ## Object: Banner
-**note: The height and width in the banner object is extremely important and it is not equal to the height and width of the device. Take special care as it effects the types of ads returned**
 
-Acceptable ad sizes for `Banner.h` and `Banner.w` 
+**note: The height and width in the banner object is extremely important and it is not equal to the height and width of the device. Take special care as it effects the types of ads returned**
+Acceptable ad sizes for `Banner.h` and `Banner.w`
 
 |Canonical Name| Size (WxH)|
 |--|--|
@@ -88,9 +91,8 @@ Acceptable ad sizes for `Banner.h` and `Banner.w`
 |LetterBox| 300x250|
 |LeaderBoard| 728x90|
 
-The Interstitial ad size type is special. If  **Interstitial Portrait** or **Interstitial Landscape** landscape sizes are submitted in the Banner request, the `Banner.Format` array will be used to allow for additional ad sizes to fill the full screen placement. This is a great way to increase fill, by allowing additional demand for the same placement. 
-If any other size from the above table is submitted Nimbus will ensure ONLY that ad size is returned in the response. 
-
+The Interstitial ad size type is special. If  **Interstitial Portrait** or **Interstitial Landscape** landscape sizes are submitted in the Banner request, the `Banner.Format` array will be used to allow for additional ad sizes to fill the full screen placement. This is a great way to increase fill, by allowing additional demand for the same placement.
+If any other size from the above table is submitted Nimbus will ensure ONLY that ad size is returned in the response.
 
 |Atribute|Type|Description|
 |--|--|--|
@@ -123,6 +125,7 @@ If any other size from the above table is submitted Nimbus will ensure ONLY that
 |pos |integer; recommended |See ORTB 2.5 section [3.2.7][3]|
 
 ## Object: Format
+
 This is object normally is found with the imp[0].banner, however Nimbus requires that this object also be passed at the request level. `bidrequest.format`, this is to support SSPs and DSPs that use legacy (non RTB) integrations on Nimbus.  This is equal the device's height and width
 
 |Atribute|Type|Description|
@@ -140,7 +143,7 @@ This is object normally is found with the imp[0].banner, however Nimbus requires
 |storeurl |string; required |See ORTB 2.5 section [3.2.14][6]|
 |cat |string array; recommended |See ORTB 2.5 section [3.2.14][6]|
 |paid |int; recommended |See ORTB 2.5 section [3.2.14][6]|
-|publisher |object; recommended |See ORTB 2.5 section [3.2.14][6], **if working with Facebook **|
+|publisher |object; recommended |See ORTB 2.5 section [3.2.14][6], **if working with Facebook**|
 
 ## Object: Publisher
 
@@ -153,18 +156,17 @@ This is object normally is found with the imp[0].banner, however Nimbus requires
 ## Object: APS
 
 The APS data structure is gotten from a proper invocation of the APS SDK. This information is passed to Nimbus
-so that it can include APS in an agnostic fair auction. Nimbus will return the APS markup in the bid response if APS wins the auction.
+so that it can include APS in an agnostic fair auction. Nimbus will return the APS markup in the bid response if APS wins the auction. Note the APS SDK does not send normalized data between video and static demand. The response is also different between app platforms.  For Publishers using the Nimbus Request SDK this is handled for you. For Publishers making a server call to Nimbus, simply take the information your client sends you as is and pass it Nimbus. Nimbus will normalize the Data types to []string.
 
 |Atribute|Type|Description|
 |--|--|--|
-|amzn_b |string array; required |Data from the Response from the APS SDK|
-|amzn_h |string array; required |Data from the Response from the APS SDK|
-|amzn_vid |string array; required |Data from the Response from the APS SDK|
-|amznp |string array; required |Data from the Response from the APS SDK|
-|amznrdr|string array; required |Data from the Response from the APS SDK|
-|amznslots|string array; required |Data from the Response from the APS SDK|
-|dc|string array; required |Data from the Response from the APS SDK|
-
+|amzn_b |any type (string or string array); required |Data from the Response from the APS SDK|
+|amzn_h |any type (string or string array); required |Data from the Response from the APS SDK|
+|amzn_vid |any type (string or string array); required |Data from the Response from the APS SDK|
+|amznp |any type (string or string array); required |Data from the Response from the APS SDK|
+|amznrdr|any type (string or string array); required |Data from the Response from the APS SDK|
+|amznslots|any type (string or string array); required |Data from the Response from the APS SDK|
+|dc|any type (string or string array); required |Data from the Response from the APS SDK|
 
 ## Object: Device
 
@@ -182,6 +184,7 @@ so that it can include APS in an agnostic fair auction. Nimbus will return the A
 |ifa |string; required|See ORTB 2.5 section [3.2.18][8], this is also known as the advertising id|
 
 ## Object: Geo
+
 If the Geo object is missing from the Device object, the geolocation will be determined using the ip of the device and a Geo object will be constructed from that
 
 |Atribute|Type|Description|
@@ -193,8 +196,8 @@ If the Geo object is missing from the Device object, the geolocation will be det
 |country |string; required |See ORTB 2.5 section [3.2.19][10]|
 |city |string |See ORTB 2.5 section [3.2.19][10]|
 
-
 ## Object: User
+
 If the Geo object is missing from the Device object, the geolocation will be determined using the ip of the device and a Geo object will be constructed from that
 
 |Atribute|Type|Description|
@@ -211,7 +214,18 @@ If the Geo object is missing from the Device object, the geolocation will be det
 |consent |string; optional |Nimbus specific, this is the IAB consent string, this string can be created by Nimbus under certain conditions, for more details ask your ad manager |
 |did_consent |integer; default 0 |Nimbus specific, the value can either be 0 or 1. It indicates that a user consented to GDPR |
 
+## Object: Source (User extension object)
 
+|Atribute|Type|Description|
+|--|--|--|
+|ext |object; required |Needed to pass OM SDK information|
+
+## Object: Ext (Source extension object)
+
+|Atribute|Type|Description|
+|--|--|--|
+|omidpn |string; required | identifier of the OM SDK integration, this is the same as the "name" parameter of the OMID Partner object |
+|Omidpv |string; optional  | version of the OM SDK version |
 
 ## Static Bid Request Body Example
 
@@ -406,6 +420,7 @@ If the Geo object is missing from the Device object, the geolocation will be det
 ```
 
 ## Dual Static/Video Auction Bid Request Body Example
+
 This is a Nimbus specific example. ORTB does not allow for more than one creative object to be present in the Imp object.  However, this would mean as a publisher that you would have to construct two separate request, which would yield two very different auction.  To static allow inventory and video inventory to compete in a fair auction, we allow for one than one creative object to be submitted for a single impression. In this case we currently allow for both the `Banner object` and `Video Object` to coexist in the `Imp Object`
 
 ```javascript
@@ -544,6 +559,7 @@ This is a Nimbus specific example. ORTB does not allow for more than one creativ
 |impression_trackers |string array; required |provides a list of trackers that the client has to fire as a callback event to rendering the ad successfully|
 
 ## Basic Publisher Example Response
+
 This response structure deviates from the ORTB response structure and is more publisher friendly. Because of the Nature of the dual auction, auction return types are needed so that the client knows how to handle rendering
 
 ```javascript
@@ -558,7 +574,6 @@ This response structure deviates from the ORTB response structure and is more pu
     "network": "test_demand" //winning ssp/dsp
 }
 ```  
-
 
 ## Special Notes
 
