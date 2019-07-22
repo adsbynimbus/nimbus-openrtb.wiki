@@ -24,7 +24,12 @@ Authorization: Bearer {api_key}
 ## Endpoints
 ### Reporting
 
-`/v1/reporting/{publisher_key}`
-Method: `GET`
+```
+/v1/reporting/{publisher_key}
+```
+
+Method: GET
+
+
 
 
