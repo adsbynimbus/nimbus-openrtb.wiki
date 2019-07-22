@@ -25,10 +25,14 @@ Authorization: Bearer {api_key}
 ### Reporting
 
 ```
-/v1/reporting/{publisher_key}
+GET /v1/reporting/{publisher_key}
 ```
+|Parameter|Allowed Values|Description|
+|--|--|--|
+|start_date |YYYY-MM-DD | Date from which to get reporting data|
+|end_date |YYYY-MM-DD | Date to which to get reporting data|
 
-Method: GET
+
 
 
 
