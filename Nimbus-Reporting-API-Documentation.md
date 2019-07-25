@@ -185,6 +185,6 @@ Response:
     "cpm": "$4.76",
     "revenue": "$70,357.40"
   },
-  "download_url": "/v1/reporting/Example App?end_date=2019-01-07&format=csv&grouped_by%5B%5D=date&start_date=2019-01-01",
+  "download_url": "/v1/reporting/{publisher_key}?end_date=2019-01-07&format=csv&grouped_by%5B%5D=date&start_date=2019-01-01",
 }
 ```
