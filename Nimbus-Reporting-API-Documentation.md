@@ -11,7 +11,7 @@ https://dashboard.adsbynimbus.com
 
 Users are asked to request two items from their account manager in order to access the API:
 
-* `publisher_key`: The canonical key used to refer to a given publisher's app integration
+* `publisher_key`: The string key used to refer to a given publisher's app integration, ex: "timehop"
 * `api_key`: A JSON Web Token (JWT) representing a Nimbus Dashboard user's access the API.
 
 ### Authorization
