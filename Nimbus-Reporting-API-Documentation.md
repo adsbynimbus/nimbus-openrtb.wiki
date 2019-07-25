@@ -31,7 +31,7 @@ GET /v1/reporting/{publisher_key}
 |--|--|--|--|
 |start_date | YYYY-MM-DD | Date from which to get reporting data|Yes|
 |end_date | YYYY-MM-DD | Date to which to get reporting data|Yes|
-|grouped_by[] |date<br>position<br>platform<br>country<br>creative_type<br>source_id | Group reporting data by any or all of these properties. For simple daily reporting numbers, we recommend staring off by passing only `date`<br><br>Note: Requests and Win Rate may not be available when grouping by Creative Type or Source|No|
+|grouped_by[] |date<br>position<br>platform_id<br>country<br>creative_type<br>source_id | Group reporting data by any or all of these properties. For simple daily reporting numbers, we recommend staring off by passing only `date`<br><br>Note: Requests and Win Rate may not be available when grouping by Creative Type or Source|No|
 
 |Response Fields|Type|Description|
 |--|--|--|
