@@ -43,7 +43,7 @@ GET /v1/reporting/{publisher_key}
 **Example**
 Request:
 ```curl
-curl 'https://dashboard.adsbynimbus.com/v1/reporting/{publisher_key}?start_date=2019-07-14&end_date=2019-07-22&grouped_by%5B%5D=date' -H 'Authorization: Bearer {api_key}' 
+curl 'https://dashboard.adsbynimbus.com/v1/reporting/{publisher_key}?start_date=2019-07-14&end_date=2019-07-22&grouped_by%5B%5D=date&displayed_info%5B%5D=requests&displayed_info%5B%5D=wins&displayed_info%5B%5D=impressions&displayed_info%5B%5D=win_rate&displayed_info%5B%5D=render_rate&displayed_info%5B%5D=cpm&displayed_info%5B%5D=revenue&sort_by=date&sort_order=desc' -H 'Authorization: Bearer {api_key}' 
 ```
 
 Response:
@@ -186,6 +186,6 @@ Response:
     "cpm": "$4.76",
     "revenue": "$70,357.40"
   },
-  "download_url": "/v1/reporting/{publisher_key}?end_date=2019-01-07&format=csv&grouped_by%5B%5D=date&start_date=2019-01-01",
+  "download_url": "/v1/reporting/{publisher_key}?start_date=2019-01-01&end_date=2019-01-07&format=csv&grouped_by%5B%5D=date&displayed_info%5B%5D=requests&displayed_info%5B%5D=wins&displayed_info%5B%5D=impressions&displayed_info%5B%5D=win_rate&displayed_info%5B%5D=render_rate&displayed_info%5B%5D=cpm&displayed_info%5B%5D=revenue&sort_by=date&sort_order=desc",
 }
 ```
