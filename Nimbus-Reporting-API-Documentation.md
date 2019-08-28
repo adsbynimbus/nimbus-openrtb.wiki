@@ -52,7 +52,6 @@ Response:
   "data": [
     {
       "date": "2019-01-07",
-      "publisher": "Example App",
       "requests": "4,134,505",
       "wins": "2,781,695",
       "impressions": "1,959,410",
@@ -70,7 +69,6 @@ Response:
     },
     {
       "date": "2019-01-06",
-      "publisher": "Example App",
       "requests": "4,260,594",
       "wins": "2,812,372",
       "impressions": "1,952,565",
@@ -88,7 +86,6 @@ Response:
     },
     {
       "date": "2019-01-05",
-      "publisher": "Example App",
       "requests": "4,126,545",
       "wins": "2,895,895",
       "impressions": "1,995,511",
@@ -106,7 +103,6 @@ Response:
     },
     {
       "date": "2019-01-04",
-      "publisher": "Example App",
       "requests": "4,192,555",
       "wins": "2,998,682",
       "impressions": "2,109,216",
@@ -124,7 +120,6 @@ Response:
     },
     {
       "date": "2019-01-03",
-      "publisher": "Example App",
       "requests": "4,246,121",
       "wins": "2,962,267",
       "impressions": "2,142,986",
@@ -142,7 +137,6 @@ Response:
     },
     {
       "date": "2019-01-02",
-      "publisher": "Example App",
       "requests": "4,562,271",
       "wins": "2,778,839",
       "impressions": "2,002,498",
@@ -160,7 +154,6 @@ Response:
     },
     {
       "date": "2019-01-01",
-      "publisher": "Example App",
       "requests": "5,689,264",
       "wins": "3,732,470",
       "impressions": "2,621,207",
