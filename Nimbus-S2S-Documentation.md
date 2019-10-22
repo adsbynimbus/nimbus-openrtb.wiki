@@ -251,95 +251,128 @@ If the Geo object is missing from the Device object, the geolocation will be det
 
 ```javascript
 {
- "imp": [
-  {
-   "banner": {
-    "format": [
-     {
-      "w": 480,
-      "h": 320
-     },
-     {
-      "w": 320,
-      "h": 480
-     },
-     {
-      "w": 300,
-      "h": 600
-     }
-    ],
-    "w": 320,
-    "h": 480,
-    "pos": 7
-   },
-   "instl": 1,
-   "bidfloor": 3,
-   "secure": 1,
-   "ext": {
-    "position": "Above the fold"
-   }
-  }
- ],
- "app": {
-  "name": "foo",
-  "bundle": "app_bundle_id",
-  "domain": "https://company_domain.com",
-  "storeurl": "https://app_store_location.com",
-  "cat": [
-   "IAB14",
-   "IAB1",
-   "IAB9",
-   "IAB12",
-   "IAB16",
-   "IAB17",
-   "IAB18",
-   "IAB20"
+  "imp": [
+    {
+      "banner": {
+        "bidfloor": 2,
+        "battr": [
+          1,
+          2
+        ],
+        "format": [
+          {
+            "w": 2,
+            "h": 1
+          },
+          {
+            "w": 4,
+            "h": 3
+          },
+          {
+            "w": 6,
+            "h": 5
+          }
+        ],
+        "w": 320,
+        "h": 480,
+        "pos": 7
+      },
+      "instl": 1,
+      "bidfloor": 1,
+      "secure": 1,
+      "ext": {
+        "aps": [
+          {
+            "amzn_b": [
+              "1"
+            ],
+            "amzn_vid": [
+              "2"
+            ],
+            "amzn_h": [
+              "3"
+            ],
+            "amznp": [
+              "4"
+            ],
+            "amznrdr": [
+              "5"
+            ],
+            "amznslots": [
+              "6"
+            ],
+            "dc": [
+              "7"
+            ]
+          }
+        ],
+        "facebook_app_id": "facebook_app_id",
+        "position": "App Open"
+      }
+    }
   ],
-  "ver": "4.2.4",
-  "privacypolicy": 1,
-  "paid": 0,
-  "publisher": {
-   "name": "foo",
-   "domain": "https://company_domain.com"
-  }
- },
- "device": {
-  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4",
-  "geo": {
-   "lat": 40.7089,
-   "lon": -74.0012,
-   "ipservice": 3,
-   "country": "USA",
-   "city": "New York"
+  "app": {
+    "name": "foo",
+    "bundle": "com.foo",
+    "domain": "foo.com",
+    "storeurl": "https://play.google.com/store/apps/details?id=com.foo",
+    "cat": [
+      "IAB14",
+      "IAB1",
+      "IAB9",
+      "IAB12",
+      "IAB16",
+      "IAB17",
+      "IAB18",
+      "IAB20"
+    ],
+    "privacypolicy": 0,
+    "paid": 0,
+    "publisher": {
+      "name": "foo",
+      "cat": [
+        "IAB14",
+        "IAB1",
+        "IAB9",
+        "IAB12",
+        "IAB16",
+        "IAB17",
+        "IAB18",
+        "IAB20"
+      ],
+      "domain": "foo.com"
+    }
   },
-  "dnt": 0,
-  "lmt": 0,
-  "ip": "71.125.59.151",
-  "make": "apple",
-  "model": "8",
-  "os": "iphone",
-  "osv": "4.3.2",
-  "language": "en",
-  "carrier": "Verizon",
-  "connectiontype": 6,
-  "ifa": "1N1F8C2C-60D9-5000-971B-6158BD7A0E50"
- },
- "format": {
-  "w": 780,
-  "h": 1080
- },
- "user": {
-  "age": 28,
-  "yob": 1991,
-  "gender": "male",
- },
- "regs": {
-  "coppa": 0,
- },
- "ext": {
-  "api_key": "0b0afa7f-d884-486d-b196-47124e9e13de",
-  "session_id": "unique_session_id"
- }
+  "device": {
+    "ua": "Mozilla/5.0 (Linux; Android 8.0.0; Pixel 2 XL Build/OPD1.170816.004) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.139 Mobile Safari/537.36",
+    "dnt": 0,
+    "lmt": 0,
+    "ip": "71.125.59.151",
+    "devicetype": 1,
+    "make": "Pixel 2 XL",
+    "model": "Samsung",
+    "os": "android",
+    "osv": "4.2.4",
+    "language": "en",
+    "connectiontype": 6,
+    "ifa": "13579176-e94e-4e6e-96ae-572b787af21c"
+  },
+  "format": {
+    "w": 1080,
+    "h": 1920
+  },
+  "user": {
+    "age": 30,
+    "yob": 1991,
+    "gender": "male",
+  },
+  "regs": {
+    "coppa": 0,
+  },
+  "ext": {
+    "api_key": "3b117631-538d-4315-bc47-d4e8ce6527e5",
+    "session_id": "fab5d528-5ac9-4082-a1ff-968a7f8fefc4"
+  }
 }
 ```
 
@@ -347,95 +380,123 @@ If the Geo object is missing from the Device object, the geolocation will be det
 
 ```javascript
 {
- "imp": [
-  {
-   "video": {
-    "mimes": [
-     "video/mp4"
-    ],
-    "minduration": 0,
-    "maxduration": 60,
-    "protocols": [
-     2,
-     3,
-     5,
-     6
-    ],
-    "w": 780,
-    "h": 1080,
-    "startdelay": 0,
-    "skip": 0,
-    "minbitrate": 1,
-    "maxbitrate": 20000
-   },
-   "instl": 1,
-   "bidfloor": 3,
-   "secure": 1,
-   "ext": {
-    "position": "Above the fold"
-   }
-  }
- ],
- "app": {
-  "name": "foo",
-  "bundle": "app_bundle_id",
-  "domain": "https://company_domain.com",
-  "storeurl": "https://app_store_location.com",
-  "cat": [
-   "IAB14",
-   "IAB1",
-   "IAB9",
-   "IAB12",
-   "IAB16",
-   "IAB17",
-   "IAB18",
-   "IAB20"
+  "imp": [
+    {
+      "video": {
+        "bidfloor": 3,
+        "mimes": [
+          "video/mp4"
+        ],
+        "minduration": 100,
+        "maxduration": 20000,
+        "w": 1080,
+        "h": 1920,
+        "startdelay": 0,
+        "skip": 0,
+        "pos": 1,
+        "api": [
+          2,
+          3
+        ],
+        "minbitrate": 1,
+        "maxbitrate": 200000
+      },
+      "instl": 1,
+      "bidfloor": 1,
+      "secure": 1,
+      "ext": {
+        "aps": [
+          {
+            "amzn_b": [
+              "1"
+            ],
+            "amzn_vid": [
+              "2"
+            ],
+            "amzn_h": [
+              "3"
+            ],
+            "amznp": [
+              "4"
+            ],
+            "amznrdr": [
+              "5"
+            ],
+            "amznslots": [
+              "6"
+            ],
+            "dc": [
+              "7"
+            ]
+          }
+        ],
+        "facebook_app_id": "facebook_app_id",
+        "position": "App Open"
+      }
+    }
   ],
-  "ver": "4.2.4",
-  "privacypolicy": 1,
-  "paid": 0,
-  "publisher": {
-   "name": "foo",
-   "domain": "https://company_domain.com"
-  }
- },
- "device": {
-  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4",
-  "geo": {
-   "lat": 40.7089,
-   "lon": -74.0012,
-   "ipservice": 3,
-   "country": "USA",
-   "city": "New York"
+  "app": {
+    "name": "foo",
+    "bundle": "com.foo",
+    "domain": "foo.com",
+    "storeurl": "https://play.google.com/store/apps/details?id=com.foo",
+    "cat": [
+      "IAB14",
+      "IAB1",
+      "IAB9",
+      "IAB12",
+      "IAB16",
+      "IAB17",
+      "IAB18",
+      "IAB20"
+    ],
+    "privacypolicy": 0,
+    "paid": 0,
+    "publisher": {
+      "name": "foo",
+      "cat": [
+        "IAB14",
+        "IAB1",
+        "IAB9",
+        "IAB12",
+        "IAB16",
+        "IAB17",
+        "IAB18",
+        "IAB20"
+      ],
+      "domain": "foo.com"
+    }
   },
-  "dnt": 0,
-  "lmt": 0,
-  "ip": "71.125.59.151",
-  "make": "apple",
-  "model": "8",
-  "os": "iphone",
-  "osv": "4.3.2",
-  "language": "en",
-  "carrier": "Verizon",
-  "connectiontype": 6,
-  "ifa": "1N1F8C2C-60D9-5000-971B-6158BD7A0E50"
- },
- "format": {
-  "w": 780,
-  "h": 1080
- },
- "user": {
-  "age": 28,
-  "yob": 1991,
-  "gender": "male",
- },
- "regs": {
-  "coppa": 0,
- },
- "ext": {
-  "api_key": "0b0afa7f-d884-486d-b196-47124e9e13de",
-  "session_id": "unique_session_id"
- }
+  "device": {
+    "ua": "Mozilla/5.0 (Linux; Android 8.0.0; Pixel 2 XL Build/OPD1.170816.004) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.139 Mobile Safari/537.36",
+    "dnt": 0,
+    "lmt": 0,
+    "ip": "71.125.59.151",
+    "devicetype": 1,
+    "make": "Pixel 2 XL",
+    "model": "Samsung",
+    "os": "android",
+    "osv": "4.2.4",
+    "language": "en",
+    "connectiontype": 6,
+    "ifa": "13579176-e94e-4e6e-96ae-572b787af21c"
+  },
+  "format": {
+    "w": 1080,
+    "h": 1920
+  },
+  "user": {
+    "age": 30,
+    "yob": 1991,
+    "gender": "male",
+  },
+  "regs": {
+    "coppa": 0,
+  },
+  "ext": {
+    "api_key": "3b117631-538d-4315-bc47-d4e8ce6527e5",
+    "session_id": "fab5d528-5ac9-4082-a1ff-968a7f8fefc4"
+  }
 }
 ```
 
@@ -445,114 +506,147 @@ This is a Nimbus specific example. ORTB does not allow for more than one creativ
 
 ```javascript
 {
- "imp": [
-  {
-   "banner": {
-    "format": [
-     {
-      "w": 480,
-      "h": 320
-     },
-     {
-      "w": 320,
-      "h": 480
-     },
-     {
-      "w": 300,
-      "h": 600
-     }
-    ],
-    "w": 320,
-    "h": 480,
-    "pos": 7
-   },
-   "video": {
-    "mimes": [
-     "video/mp4"
-    ],
-    "minduration": 0,
-    "maxduration": 60,
-    "protocols": [
-     2,
-     3,
-     5,
-     6
-    ],
-    "w": 780,
-    "h": 1080,
-    "startdelay": 0,
-    "skip": 0,
-    "minbitrate": 1,
-    "maxbitrate": 20000
-   },
-   "instl": 1,
-   "bidfloor": 3,
-   "secure": 1,
-   "ext": {
-    "position": "Above the fold"
-   }
-  }
- ],
- "app": {
-  "name": "foo",
-  "bundle": "app_bundle_id",
-  "domain": "https://company_domain.com",
-  "storeurl": "https://app_store_location.com",
-  "cat": [
-   "IAB14",
-   "IAB1",
-   "IAB9",
-   "IAB12",
-   "IAB16",
-   "IAB17",
-   "IAB18",
-   "IAB20"
+  "imp": [
+    {
+      "banner": {
+        "bidfloor": 2,
+        "battr": [
+          1,
+          2
+        ],
+        "format": [
+          {
+            "w": 2,
+            "h": 1
+          },
+          {
+            "w": 4,
+            "h": 3
+          },
+          {
+            "w": 6,
+            "h": 5
+          }
+        ],
+        "w": 320,
+        "h": 480,
+        "pos": 7
+      },
+      "video": {
+        "bidfloor": 3,
+        "mimes": [
+          "video/mp4"
+        ],
+        "minduration": 100,
+        "maxduration": 20000,
+        "w": 1080,
+        "h": 1920,
+        "startdelay": 0,
+        "skip": 0,
+        "pos": 1,
+        "api": [
+          2,
+          3
+        ],
+        "minbitrate": 1,
+        "maxbitrate": 200000
+      },
+      "instl": 1,
+      "bidfloor": 1,
+      "secure": 1,
+      "ext": {
+        "aps": [
+          {
+            "amzn_b": [
+              "1"
+            ],
+            "amzn_vid": [
+              "2"
+            ],
+            "amzn_h": [
+              "3"
+            ],
+            "amznp": [
+              "4"
+            ],
+            "amznrdr": [
+              "5"
+            ],
+            "amznslots": [
+              "6"
+            ],
+            "dc": [
+              "7"
+            ]
+          }
+        ],
+        "facebook_app_id": "facebook_app_id",
+        "position": "App Open"
+      }
+    }
   ],
-  "ver": "4.2.4",
-  "privacypolicy": 1,
-  "paid": 0,
-  "publisher": {
-   "name": "foo",
-   "domain": "https://company_domain.com"
-  }
- },
- "device": {
-  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4",
-  "geo": {
-   "lat": 40.7089,
-   "lon": -74.0012,
-   "ipservice": 3,
-   "country": "USA",
-   "city": "New York"
+  "app": {
+    "name": "foo",
+    "bundle": "com.foo",
+    "domain": "foo.com",
+    "storeurl": "https://play.google.com/store/apps/details?id=com.foo",
+    "cat": [
+      "IAB14",
+      "IAB1",
+      "IAB9",
+      "IAB12",
+      "IAB16",
+      "IAB17",
+      "IAB18",
+      "IAB20"
+    ],
+    "privacypolicy": 0,
+    "paid": 0,
+    "publisher": {
+      "name": "foo",
+      "cat": [
+        "IAB14",
+        "IAB1",
+        "IAB9",
+        "IAB12",
+        "IAB16",
+        "IAB17",
+        "IAB18",
+        "IAB20"
+      ],
+      "domain": "foo.com"
+    }
   },
-  "dnt": 0,
-  "lmt": 0,
-  "ip": "71.125.59.151",
-  "make": "apple",
-  "model": "8",
-  "os": "iphone",
-  "osv": "4.3.2",
-  "language": "en",
-  "carrier": "Verizon",
-  "connectiontype": 6,
-  "ifa": "1N1F8C2C-60D9-5000-971B-6158BD7A0E50"
- },
- "format": {
-  "w": 780,
-  "h": 1080
- },
- "user": {
-  "age": 28,
-  "yob": 1991,
-  "gender": "male",
- },
- "regs": {
-  "coppa": 0,
- },
- "ext": {
-  "api_key": "0b0afa7f-d884-486d-b196-47124e9e13de",
-  "session_id": "unique_session_id"
- }
+  "device": {
+    "ua": "Mozilla/5.0 (Linux; Android 8.0.0; Pixel 2 XL Build/OPD1.170816.004) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.139 Mobile Safari/537.36",
+    "dnt": 0,
+    "lmt": 0,
+    "ip": "71.125.59.151",
+    "devicetype": 1,
+    "make": "Pixel 2 XL",
+    "model": "Samsung",
+    "os": "android",
+    "osv": "4.2.4",
+    "language": "en",
+    "connectiontype": 6,
+    "ifa": "13579176-e94e-4e6e-96ae-572b787af21c"
+  },
+  "format": {
+    "w": 1080,
+    "h": 1920
+  },
+  "user": {
+    "age": 30,
+    "yob": 1991,
+    "gender": "male",
+  },
+  "regs": {
+    "coppa": 0,
+  },
+  "ext": {
+    "api_key": "3b117631-538d-4315-bc47-d4e8ce6527e5",
+    "session_id": "fab5d528-5ac9-4082-a1ff-968a7f8fefc4"
+  }
 }
 ```
 
@@ -566,6 +660,8 @@ This is a Nimbus specific example. ORTB does not allow for more than one creativ
 |content_type |int; optional |meta data about the ad markup|
 |height |int; optional |height meta data about the asset|
 |width |int; optional |width meta data about the asset|
+|is_interstitial |int; |either 0 or 1 and determines if the ad size is 320x480 (interstitial) |
+|is_mraid |int; |either 0 or 1 and indicates is mraid.js was found in the HTML markup |
 |markup |string; required |markup containing the asset to render|
 |network |string; required |winning demand source|
 |trackers |Trackers (object); optional |provides additional trackers that must be handled by the client, used for Native display such as Facebook|
@@ -575,7 +671,6 @@ This is a Nimbus specific example. ORTB does not allow for more than one creativ
 
 |Atribute|Type|Description|
 |--|--|--|
-|type |string; required |allows a publisher to quickly know if this is VAST video, HTML banner, or Native|
 |impression_trackers |string array; required |provides a list of trackers that the client has to fire as a callback event to rendering the ad successfully|
 
 ## Basic Publisher Example Response
@@ -590,6 +685,7 @@ This response structure deviates from the ORTB response structure and is more pu
     "content_type": "text/html; charset=utf-8", // meta information
     "height": 480,
     "width": 320,
+    "is_interstitial": 1,
     "markup": "<html><body><img src=\"https://s3.amazonaws.com/nimbus.test.ads/Nimbus_testad_static_320x480.png\">\n<html>\n<img src=\"https://abepanel.timehop.com/events/track?advertiser_id=1N1F8C2C-60D9-5000-971B-6158BD7A0E50&age=28&app_platform=iphone&app_version=4.3.2&auction_id=11679895-4523-440c-925a-96d4cd4c58ba&auction_type=static&bid=0.00&city=New+York&country=USA&gender=Male&height=390&ip=71.125.59.151&key=nimbus_static_impression&language=en&lat=40.7089000&long=-74.0012000&network=test_demand&placement=&publisher=foo&user_agent=Mozilla%2F5.0+%28iPhone%3B+CPU+iPhone+OS+8_0+like+Mac+OS+X%29+AppleWebKit%2F600.1.3+%28KHTML%2C+like+Gecko%29+Version%2F8.0+Mobile%2F12A4345d+Safari%2F600.1.4&width=640\" alt=\"\" height=\"0\" width=\"0\"/></body></html>\n", // to be loaded in a webview
     "network": "test_demand" //winning ssp/dsp
 }
