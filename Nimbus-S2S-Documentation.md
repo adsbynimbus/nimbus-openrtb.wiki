@@ -23,35 +23,35 @@ It is also suggested that the following headers are also sent along with the req
 
 |Atribute|Type|Description|
 |--|--|--|
-|imp |object array; required | Array of ORTB 2.5 objects, currently only an array of size 1 is valid, see section 3.2.4|
-|app |object; required |See ORTB 2.5 section 3.2.14|
-|device |object; required |See ORTB 2.5 section 3.2.18|
-|format |object; required |See ORTB 2.5 section 3.2.10. This is a Nimbus modification which allows the device height and width to be passed outside of the banner and video objects, this is used for demand partners that are not yet on the ORTB spec|
-|user |object; recommended |See ORTB 2.5 section 3.2.18|
-|test |integer; default 0 |Indicator of test mode in which auctions are not billable, where 0 = live mode, 1 = test mode|
-|wseat |string array; |See ORTB section 3.2.1|
-|bseat |string array; |See ORTB section 3.2.1|
-|wlang |string array; |See ORTB section 3.2.1|
-|bcat |string array; |See ORTB section 3.2.1|
-|badv |string array; |See ORTB section 3.2.1|
-|bapp |string array; |See ORTB section 3.2.1|
-|source |object; |Source object is needed if using the OM SDK|
-|regs |object; recommended |See ORTB 2.5 section 3.2.1|
-|ext |object; required |Nimbus specific extension needed for authentication validation|
+|imp |object array; required | Currently only an array of size **1** is supported, see section [3.2.4][11]|
+|app |object; required |See ORTB 2.5 section [3.2.14][3]|
+|device |object; required |See ORTB 2.5 section [3.2.18][12]|
+|format |object; required |See ORTB 2.5 section [3.2.10][13]. This is a Nimbus modification that allows the device height and width to be passed outside of the banner and video objects, this is used for demand partners that are not yet on the ORTB spec and are still using line items|
+|user |object; recommended |See ORTB 2.5 section [3.2.20][6]|
+|test |integer; default 0 |When set to one auctions are not billable and a Nimbus test creative will be served, where 0 = live mode, 1 = test mode|
+|wseat |string array; |See ORTB section [3.2.1][14]|
+|bseat |string array; |See ORTB section [3.2.1][14]|
+|wlang |string array; |See ORTB section [3.2.1][14]|
+|bcat |string array; |See ORTB section [3.2.1][14]|
+|badv |string array; |See ORTB section [3.2.1][14]|
+|bapp |string array; |See ORTB section [3.2.1][14]|
+|source |object; |Source object is needed if using the [OM SDK][21]|
+|regs |object; recommended |See ORTB 2.5 section [3.2.1][14]|
+|ext |object; required |Nimbus specific extension needed for authentication validation and session identifiers|
 
 ## Object: Ext (BidRequest extension object)
 
 |Atribute|Type|Description|
 |--|--|--|
 |api_key |string; required |Needed to validate the request to Nimbus, please ask your ad manager for this key|
-|session_id |string; required |Needed for tracing and potential client side rate limiting, this id should be passed for each ad request, for the entire user session|
+|session_id |string; required |Needed for tracing and client side rate limiting, this id should be passed for each ad request, for the entire user session and be the same for the apps life cycle|
 
 ## Object: Regs
 
 |Atribute|Type|Description|
 |--|--|--|
-|coppa |integer |See ORTB 2.5 section 3.2.3|
-|ext |object; recommended|See ORTB 2.5 section 3.2.3, to be GDPR compliant, the consent value is passed in this extension|
+|coppa |integer |See ORTB 2.5 section [3.2.3][15]|
+|ext |object; recommended|See ORTB 2.5 section [3.2.3][16], to be GDPR compliant, the consent value is passed in this extension|
 
 ## Object: Ext (Regs extension object)
 
@@ -61,15 +61,15 @@ It is also suggested that the following headers are also sent along with the req
 
 ## Object: Imp
 
-The impression object has been modified from the ORTB specification.  Nimbus allows for both the Banner object and Video object to be present in the same Imp object. This is to allow for dual auctions to be triggered on the Nimbus ad server, where both static inventory and video inventory are part of the same auction. This removes the need to make two separate calls to Nimbus.
+The impression object has been modified from the ORTB specification.  Nimbus allows for both the Banner object and Video object to be present in the same Imp object. This allows for hybrid auctions to be run on the Nimbus ad server, where both static demand and video demand are part of the same auction for the same inventory. This removes the need to make two separate calls to Nimbus and unifies the competition.
 **note: While  both the banner object and video object are optional, at least 1 must be present in the request**
 
 |Atribute|Type|Description|
 |--|--|--|
 |banner |object; optional |See ORTB 2.5 section [3.2.6][2]|
 |video |object; optional |See ORTB 2.5 section [3.2.7][3]|
-|instl |integer; default 0 |See ORTB 2.5 section [3.2.4][1] recommended if using Banner Adsizes 320x480 or 480x320|
-|bidfloor |float; default 1.00 |This deviates from 2.5, this is the base auction floor, however it is best to speak to your Nimbus ad manager what a base floor should be|
+|instl |integer; default 0 |See ORTB 2.5 section [3.2.4][1] required if using Banner Adsizes 320x480 or 480x320|
+|bidfloor |float; default 1.00 |This deviates from ORTB 2.5, this is the base auction floor or the minimum accepted bid value you'll allow for the auction. This is useful for demand that continue to use line items over header bidding or RTB|
 |secure |integer; default 1 |See ORTB 2.5 section [3.2.4][1]|
 |ext |object; required| Used to pass in the optional APS and Facebook data as well as the required position data|
 
@@ -77,9 +77,9 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 
 |Atribute|Type|Description|
 |--|--|--|
-|position |string; required |Adds meta about the impression. It allows a publisher to track performance by naming their ad slot for the impression |
+|position |string; required |Adds meta about the placement of the impression. It allows publishers to track performance of placements, naming nomenclature is left up to the publisher. **Be mindful** that this affects the ability to break out reports by placements on the Nimbus dashboard.|
 |facebook_app_id |string; optional |Needed if integrated with facebook demand and to run them in the auction, this is equal your facebook app id|
-|aps |[]APS (object); optional |Needed if integrated with amazon's APS demand|
+|aps |APS object array; optional |Needed if integrated with amazon's APS demand|
 
 ## Object: Banner
 
@@ -101,35 +101,34 @@ If any other size from the above table is submitted Nimbus will ensure ONLY that
 
 |Atribute|Type|Description|
 |--|--|--|
-|bidfloor |float; default 2.00 |This deviates from 2.5 this is the floor for the Banner object, used because of the Nimbus dual auction setup|
-|battr |integer array |Blocked creative attributes. Refer to ORTB 2.5 List 5.3|
+|bidfloor |float; default 2.00 |This deviates from ORTB 2.5. This floor for dictates the minimum bid value RTB demand sources are allowed to pass Nimbus for a static asset|
+|battr |integer array; |Blocked creative attributes. Refer to ORTB 2.5 List [5.3][16]|
 |format |object array; recommended |See ORTB 2.5 section [3.2.6][2], is an array of supported ad sizes for the placement, see the example bid request for an example|
 |w |integer |See ORTB 2.5 section [3.2.6][2], this is equal to a single supported ad size. For example for interstitial ads set to 320, rectangle banners set to 300, and for small banners set to 728|
 |h |integer |See ORTB 2.5 section [3.2.6][2] this is equal to a single supported ad size. For example for interstitial ads set to 420, rectangle banners set to 250, and for small banners set to 90|
-|api |integer array |See ORTB 2.5 section [3.2.6][2]|
+|api |integer array |See ORTB 2.5 section [3.2.6][2], if using the Nimbus Render SDK it is recommended that values **5** and **6** be sent as they enable MRAID, see list [5.6][17] |
 |pos |integer; recommended |See ORTB 2.5 section [3.2.6][2]|
 
 ## Object: Video
 
 |Atribute|Type|Description|
 |--|--|--|
-|bidfloor |float; default 3.00 |This deviates from 2.5 this is the floor for the Video object, used because of the Nimbus dual auction setup|
-|battr |integer array |Blocked creative attributes. Refer to ORTB 2.5 List 5.3|
+|bidfloor |float; default 3.00 |This deviates from ORTB 2.5. This floor for dictates the minimum bid value RTB demand sources are allowed to pass Nimbus for a video asset|
+|battr |integer array |Blocked creative attributes. Refer to ORTB 2.5 List [5.3][16]|
 |mimes |string array; required |See ORTB 2.5 section [3.2.7][3], example **[video/mp4]**|
 |minduration |integer; recommended; defaults 0 |See ORTB 2.5 section [3.2.7][3]|
 |maxduration |integer; recommended; defaults 60 |See ORTB 2.5 section [3.2.7][3]|
-|protocols |integer array; recommended |See ORTB 2.5 section section [5.8][4] Valid values are **[2,3,5,6]**|
+|protocols |integer array; recommended |See ORTB 2.5 section section [5.8][4] If using the Nimbus Render SDK the suggested values are **[2,3,5,6]**|
 |w |integer |See ORTB 2.5 section [3.2.7][3], this is equal to the devices width|
 |h |integer |See ORTB 2.5 section [3.2.7][3], this is equal to the devices height|
 |startdelay |integer; default 0 |See ORTB 2.5 section [3.2.7][3]|
-|placement |integer; default 0 |Placement type for the impression. Refer to ORTB List 5.9|
-|linearity |integer; default 0 |Indicates if the impression must be linear, nonlinear, etc. Refer to ORTB List 5.7|
-|playbackmethod |integer array; recommended; default [2] |See ORTB 2.5 section [5.10][5]|
+|placement |integer; default 0 |Placement type for the impression. Refer to ORTB List [5.9][18]|
+|linearity |integer; default 0 |Indicates if the impression must be linear, nonlinear, etc. Refer to ORTB List [5.7][18]|
+|playbackmethod |integer array; recommended; default 2 |See ORTB 2.5 section [5.10][5]|
 |skip |integer; default 0 |See ORTB 2.5 section [3.2.7][3]|
-|delivery |integer array; |Supported delivery methods (e.g., streaming, progressive). Refer to ORTB List 5.15|
+|delivery |integer array; |Supported delivery methods (e.g., streaming, progressive). Refer to ORTB List [5.15][19]|
 |pos |integer; recommended |See ORTB 2.5 section [3.2.7][3]|
-|api |integer array; |List of supported API frameworks for this impression. Refer to ORTB
-List 5.6. If an API is not explicitly listed, it is assumed not to be supported|
+|api |integer array; |List of supported API frameworks for this impression. Refer to ORTB List [5.6][17]. If an API is not explicitly listed, it is assumed not to be supported|
 |minbitrate |integer; recommended; default 0 |See ORTB 2.5 section [3.2.7][3]|
 |maxbitrate |integer; recommended; default 20000 |See ORTB 2.5 section [3.2.7][3]|
 
@@ -139,8 +138,8 @@ This is object normally is found with the imp[0].banner, however Nimbus requires
 
 |Atribute|Type|Description|
 |--|--|--|
-|w |int; required |See ORTB 2.5 section 3.2.10|
-|h |int; required |See ORTB 2.5 section 3.2.10|
+|w |int; required |See ORTB 2.5 section [3.2.10][20]|
+|h |int; required |See ORTB 2.5 section [3.2.10][20]|
 
 ## Object: App
 
@@ -192,7 +191,7 @@ so that it can include APS in an agnostic fair auction. Nimbus will return the A
 |ip |string; required |See ORTB 2.5 section [3.2.18][8], this **must** be the ip on the handheld device not a server ip, if is missing the `X-Forwarded-For` header will be looked for the ip. If the body and header are missing the IP the request will fail|
 |devicetype |integer |See ORTB 2.5 section [3.2.18][8]|
 |make |string; required|See ORTB 2.5 section [3.2.18][8], if `os` is ios the make should be `apple`; if the `os` is android the make should be `android`|
-|model |string; required|See ORTB 2.5 section [3.2.18][8], if the `os` is ios the model should be `iphone`|
+|model |string; required|See ORTB 2.5 section [3.2.18][8], The model of the device e.g. iPhone 11 or Pixel 3|
 |os |string; required|See ORTB 2.5 section [3.2.18][8], this is a Nimbus + DSP requirement. os is either `android` or `ios`|
 |osv |string; recommended|See ORTB 2.5 section [3.2.18][8], **if this field is missing certain DSP buyers will not buy your inventory**|
 |w |int; |See ORTB 2.5 section [3.2.18][8]|
@@ -221,31 +220,31 @@ If the Geo object is missing from the Device object, the geolocation will be det
 
 |Atribute|Type|Description|
 |--|--|--|
-|age |int; recommended |Nimbus specific it provides an alternative to `yob` |
-|buyeruid |string; recommended |See ORTB 2.5 section 3.2.20, it is used to incorporate facebook into the auction and is equal to the facebook bidder token in this use case |
-|yob |int; recommended |See ORTB 2.5 section 3.2.20 |
-|gender |string; recommended |See ORTB 2.5 section 3.2.20 |
-|keywords |string; recommended |See ORTB 2.5 section 3.2.20 |
+|age |int; recommended |Nimbus specific it provides an alternative to `yob`|
+|buyeruid |string; recommended |See ORTB 2.5 section [3.2.20][6], it is used to incorporate facebook into the auction and is equal to the Facebook bidder token given by the Facebook SDK|
+|yob |int; recommended |See ORTB 2.5 section [3.2.20][6]|
+|gender |string; recommended |See ORTB 2.5 section [3.2.20][6]|
+|keywords |string; recommended |See ORTB 2.5 section [3.2.20][6]|
 
 ## Object: Ext (User extension object)
 
 |Atribute|Type|Description|
 |--|--|--|
 |consent |string; optional |Nimbus specific, this is the IAB consent string, this string can be created by Nimbus under certain conditions, for more details ask your ad manager |
-|did_consent |integer; default 0 |Nimbus specific, the value can either be 0 or 1. It indicates that a user consented to GDPR |
+|did_consent |integer; default 0 |Nimbus specific, the value can either be 0 or 1. It indicates that a user consented to GDPR/Your apps privacy and data policies for advertising|
 
 ## Object: Source (User extension object)
 
 |Atribute|Type|Description|
 |--|--|--|
-|ext |object; required |Needed to pass OM SDK information|
+|ext |object; required |Needed to pass [OM SDK][21] information|
 
 ## Object: Ext (Source extension object)
 
 |Atribute|Type|Description|
 |--|--|--|
-|omidpn |string; required | identifier of the OM SDK integration, this is the same as the "name" parameter of the OMID Partner object |
-|Omidpv |string; optional  | version of the OM SDK version |
+|omidpn |string; required | identifier of the [OM SDK][21] integration, this is the same as the "name" parameter of the OMID Partner object |
+|Omidpv |string; optional  | version of the [OM SDK][21] version |
 
 ## Static Bid Request Body Example
 
@@ -707,3 +706,14 @@ We’ve seen some demand partners take this approach as well and we favored it o
 [8]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=28
 [9]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=56
 [10]: https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=29
+[11]:https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=12
+[12]:https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=23
+[13]:https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=18
+[14]:https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=10
+[15]:https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=12
+[16]:https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=45
+[17]:https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=46
+[18]:https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=47
+[19]:https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=49
+[20]:https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=18
+[21]:https://github.com/InteractiveAdvertisingBureau/openrtb/blob/master/supplychainobject.md
