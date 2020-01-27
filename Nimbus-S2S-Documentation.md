@@ -58,7 +58,7 @@ It is also suggested that the following headers are also sent along with the req
 |Atribute|Type|Description|
 |--|--|--|
 |gdpr |integer; default 0 |See section [gdpr compliance documentation](https://iabtechlab.com/wp-content/uploads/2018/02/OpenRTB_Advisory_GDPR_2018-02.pdf)
-
+|us_privacy |string |See section [ccpa compliance documentation](https://iabtechlab.com/wp-content/uploads/2019/10/CCPA_Compliance_Framework_OpenRTB_Extension_Proposal_US_Privacy_IABTechLab_DRAFT_for_Public_Comment.pdf))
 ## Object: Imp
 
 The impression object has been modified from the ORTB specification.  Nimbus allows for both the Banner object and Video object to be present in the same Imp object. This allows for hybrid auctions to be run on the Nimbus ad server, where both static demand and video demand are part of the same auction for the same inventory. This removes the need to make two separate calls to Nimbus and unifies the competition.
@@ -114,6 +114,7 @@ If any other size from the above table is submitted Nimbus will ensure ONLY that
 |Atribute|Type|Description|
 |--|--|--|
 |bidfloor |float; default 3.00 |This deviates from ORTB 2.5. This floor for dictates the minimum bid value RTB demand sources are allowed to pass Nimbus for a video asset|
+|companionad |banner object array | See ORTB 2.5 section [3.2.7][3]|
 |battr |integer array |Blocked creative attributes. Refer to ORTB 2.5 List [5.3][16]|
 |mimes |string array; required |See ORTB 2.5 section [3.2.7][3], example **[video/mp4]**|
 |minduration |integer; recommended; defaults 0 |See ORTB 2.5 section [3.2.7][3]|
