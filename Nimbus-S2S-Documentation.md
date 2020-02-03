@@ -1,4 +1,5 @@
 
+
 # Nimbus Publisher API Documentation
 
 The Nimbus ad server is Open Real-Time Bidding ([ORTB](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf)) version 2.5 compliant, however please review below as the spec has been optimized for communication performance around the Nimbus specific hybrid auctions.
@@ -108,6 +109,7 @@ If any other size from the above table is submitted Nimbus will ensure ONLY that
 |h |integer |See ORTB 2.5 section [3.2.6][2] this is equal to a single supported ad size. For example for interstitial ads set to 420, rectangle banners set to 250, and for small banners set to 90|
 |api |integer array |See ORTB 2.5 section [3.2.6][2], if using the Nimbus Render SDK it is recommended that values **5** and **6** be sent as they enable MRAID, see list [5.6][17] |
 |pos |integer; recommended |See ORTB 2.5 section [3.2.6][2]|
+|vcm |integer; |See ORTB 2.5 section [3.2.6][2]|
 
 ## Object: Video
 
@@ -115,6 +117,7 @@ If any other size from the above table is submitted Nimbus will ensure ONLY that
 |--|--|--|
 |bidfloor |float; default 3.00 |This deviates from ORTB 2.5. This floor for dictates the minimum bid value RTB demand sources are allowed to pass Nimbus for a video asset|
 |companionad |banner object array | See ORTB 2.5 section [3.2.7][3]|
+|companiontype |interger array | See ORTB 2.5 section [3.2.7][3]|
 |battr |integer array |Blocked creative attributes. Refer to ORTB 2.5 List [5.3][16]|
 |mimes |string array; required |See ORTB 2.5 section [3.2.7][3], example **[video/mp4]**|
 |minduration |integer; recommended; defaults 0 |See ORTB 2.5 section [3.2.7][3]|
@@ -131,6 +134,7 @@ If any other size from the above table is submitted Nimbus will ensure ONLY that
 |pos |integer; recommended |See ORTB 2.5 section [3.2.7][3]|
 |api |integer array; |List of supported API frameworks for this impression. Refer to ORTB List [5.6][17]. If an API is not explicitly listed, it is assumed not to be supported|
 |minbitrate |integer; recommended; default 0 |See ORTB 2.5 section [3.2.7][3]|
+|maxbitrate |integer; recommended; default 20000 |See ORTB 2.5 section [3.2.7][3]|
 |maxbitrate |integer; recommended; default 20000 |See ORTB 2.5 section [3.2.7][3]|
 
 ## Object: Format
