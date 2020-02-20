@@ -661,6 +661,7 @@ This is a Nimbus specific example. ORTB does not allow for more than one creativ
 |type |string; required |allows a publisher to quickly know if this is VAST video, HTML banner, or Native|
 |auction_id |string; required |is a Nimbus trace id|
 |bid_in_cents |int; required |the winning bid value in cents to avoid float math loss|
+|bid_raw |float; required |the winning bid value unrounded|
 |content_type |int; optional |meta data about the ad markup|
 |height |int; optional |height meta data about the asset|
 |width |int; optional |width meta data about the asset|
