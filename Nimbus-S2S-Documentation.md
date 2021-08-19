@@ -1,10 +1,11 @@
 
 
+
 # Nimbus Publisher API Documentation
 
 The Nimbus ad server is Open Real-Time Bidding ([ORTB](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf)) version 2.5 compliant, however please review below as the spec has been optimized for communication performance around the Nimbus specific hybrid auctions.
 
-**Endpoint**: <https://[ask_project_manager].adsbynimbus.com/rta/v1>
+**Endpoint**: <https://[ask_solutions_engineer].adsbynimbus.com/rta/v1>
 Method: **POST**
 
 ## Request Headers
@@ -25,9 +26,8 @@ It is also suggested that the following headers are also sent along with the req
 |Atribute|Type|Description|
 |--|--|--|
 |imp |object array; required | Currently only an array of size **1** is supported, see section [3.2.4][11]|
-|app |object; required |See ORTB 2.5 section [3.2.14][3]|
+|app |object; optional |See ORTB 2.5 section [3.2.14][3]|
 |device |object; required |See ORTB 2.5 section [3.2.18][12]|
-|format |object; required |See ORTB 2.5 section [3.2.10][13]. This is a Nimbus modification that allows the device height and width to be passed outside of the banner and video objects, this is used for demand partners that are not yet on the ORTB spec and are still using line items|
 |user |object; recommended |See ORTB 2.5 section [3.2.20][6]|
 |test |integer; default 0 |When set to one auctions are not billable and a Nimbus test creative will be served, where 0 = live mode, 1 = test mode|
 |wseat |string array; |See ORTB section [3.2.1][14]|
@@ -78,9 +78,11 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 
 |Atribute|Type|Description|
 |--|--|--|
-|position |string; required |Adds meta about the placement of the impression. It allows publishers to track performance of placements, naming nomenclature is left up to the publisher. **Be mindful** that this affects the ability to break out reports by placements on the Nimbus dashboard.|
+|position |string; required |Adds meta about the placement of the impression. It allows publishers to track performance of placements, naming nomenclature is left up to the publisher. **Be mindful** that this affects the ability to break out reports by placements on the Nimbus dashboard. This should **not** be an auto incremented id, instead it should be a static string that represents the actual placement of the ad|
 |facebook_app_id |string; optional |Needed if integrated with facebook demand and to run them in the auction, this is equal your facebook app id|
 |aps |APS object array; optional |Needed if integrated with amazon's APS demand|
+|skadn |skadn object; optional |See [IAB Spec][22] for more details|
+
 
 ## Object: Banner
 
@@ -102,9 +104,9 @@ If any other size from the above table is submitted Nimbus will ensure ONLY that
 
 |Atribute|Type|Description|
 |--|--|--|
-|bidfloor |float; default 2.00 |This deviates from ORTB 2.5. This floor for dictates the minimum bid value RTB demand sources are allowed to pass Nimbus for a static asset|
+|bidfloor |float; default 2.00 |This deviates from ORTB 2.5. This floor for dictates the minimum bid value RTB demand sources are allowed to pass Nimbus for a static asset. The floor defaults to 2.00 if not set explicitly by the caller. Meaning that if you wish the floor to be 0.00, them 0.00 must be submitted|
 |battr |integer array; |Blocked creative attributes. Refer to ORTB 2.5 List [5.3][16]|
-|format |object array; recommended |See ORTB 2.5 section [3.2.6][2], is an array of supported ad sizes for the placement, see the example bid request for an example|
+|format |object array; recommended |See ORTB 2.5 section [3.2.6][2], is an array of supported ad sizes for the placement and is only valid given the request for a an interstitial placement, see the example bid request for an example|
 |w |integer |See ORTB 2.5 section [3.2.6][2], this is equal to a single supported ad size. For example for interstitial ads set to 320, rectangle banners set to 300, and for small banners set to 728|
 |h |integer |See ORTB 2.5 section [3.2.6][2] this is equal to a single supported ad size. For example for interstitial ads set to 420, rectangle banners set to 250, and for small banners set to 90|
 |api |integer array |See ORTB 2.5 section [3.2.6][2], if using the Nimbus Render SDK it is recommended that values **5** and **6** be sent as they enable MRAID, see list [5.6][17] |
@@ -115,7 +117,7 @@ If any other size from the above table is submitted Nimbus will ensure ONLY that
 
 |Atribute|Type|Description|
 |--|--|--|
-|bidfloor |float; default 3.00 |This deviates from ORTB 2.5. This floor for dictates the minimum bid value RTB demand sources are allowed to pass Nimbus for a video asset|
+|bidfloor |float; default 3.00|This deviates from ORTB 2.5. This floor for dictates the minimum bid value RTB demand sources are allowed to pass Nimbus for a video asset. The floor defaults to 3.00 if not set explicitly by the caller. Meaning that if you wish the floor to be 0.00, them 0.00 must be submitted|
 |companionad |banner object array | See ORTB 2.5 section [3.2.7][3]|
 |companiontype |interger array | See ORTB 2.5 section [3.2.7][3]|
 |battr |integer array |Blocked creative attributes. Refer to ORTB 2.5 List [5.3][16]|
@@ -148,27 +150,20 @@ This is object normally is found with the imp[0].banner, however Nimbus requires
 
 ## Object: App
 
+Information like the name, bundle, domain, and storeurl are constructed using the Nimbus databases. Therefore this is not information that is required to be sent. However, it is highly recommended to send all other metadata about your application for buyers
+
 |Atribute|Type|Description|
 |--|--|--|
-|name |string; required |See ORTB 2.5 section [3.2.14][6]|
-|bundle |string; required |See ORTB 2.5 section [3.2.14][6]|
-|domain |string; required |See ORTB 2.5 section [3.2.14][6]|
-|storeurl |string; required |See ORTB 2.5 section [3.2.14][6]|
+|name |string; recommended |See ORTB 2.5 section [3.2.14][6]|
+|bundle |string; recommended |See ORTB 2.5 section [3.2.14][6]|
+|domain |string; recommended |See ORTB 2.5 section [3.2.14][6]|
+|storeurl |string; recommended |See ORTB 2.5 section [3.2.14][6]|
 |cat |string array; recommended |See ORTB 2.5 section [3.2.14][6]|
 |sectioncat |string array; |See ORTB 2.5 section [3.2.14][6]|
 |pagecat |string array; |See ORTB 2.5 section [3.2.14][6]|
 |ver |string; recommended |See ORTB 2.5 section [3.2.14][6]|
 |privacypolicy |int; recommended; default 0 |See ORTB 2.5 section [3.2.14][6]|
 |paid |int; recommended; default 0 |See ORTB 2.5 section [3.2.14][6]|
-|publisher |object; recommended |See ORTB 2.5 section [3.2.14][6]|
-
-## Object: Publisher
-
-|Atribute|Type|Description|
-|--|--|--|
-|name |string; recommended |See ORTB 2.5 section [3.2.15][7]|
-|domain |string; recommended |See ORTB 2.5 section [3.2.15][7]|
-|cat |string array; recommended |See ORTB 2.5 section [3.2.15][7]|
 
 ## Object: APS
 
@@ -255,127 +250,124 @@ If the Geo object is missing from the Device object, the geolocation will be det
 
 ```javascript
 {
+  "app": {
+    "bundle": "foo_bundle",
+    "cat": [
+      "IAB1"
+    ],
+    "domain": "https://www.foo_app.com",
+    "name": "foo_app",
+    "paid": 0,
+    "privacypolicy": 1,
+    "publisher": {
+      "cat": [
+        "IAB1",
+        "IAB17",
+        "IAB12",
+        "IAB14",
+        "IAB9",
+        "IAB20",
+        "IAB16",
+        "IAB18"
+      ],
+      "domain": "https://foo_app.com",
+      "name": "foo_app"
+    },
+    "storeurl": "https://apps.apple.com/app/foo_bundle",
+    "ver": "0.0.1"
+  },
+  "badv": [
+    "foobar.com"
+  ],
+  "bapp": [
+    "com.foo.bar"
+  ],
+  "bcat": [
+    "IAB_FOOBAR"
+  ],
+  "device": {
+    "carrier": "O2",
+    "connectiontype": 6,
+    "devicetype": 1,
+    "dnt": 1,
+    "geo": {
+      "country": "GBR",
+      "ipservice": 3,
+      "lat": 51.4964,
+      "lon": -0.1224,
+      "metro": "0",
+      "type": 2
+    },
+    "ifa": "cf3af75c-a938-4326-8697-d1a629cda086",
+    "ip": "1.0.0.0",
+    "language": "en",
+    "lmt": 1,
+    "make": "Apple",
+    "model": "iPhone13,4",
+    "os": "ios",
+    "osv": "14.7.1",
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 14_7_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+  },
+  "ext": {
+    "session_id": "4a74616f-7f0e-4b03-8c4a-2035f12f6178"
+  },
   "imp": [
     {
       "banner": {
-        "bidfloor": 2,
-        "battr": [
-          1,
-          2
+        "api": [
+          3,
+          5
         ],
+        "battr": [
+          0
+        ],
+        "bidfloor": 3,
         "format": [
           {
-            "w": 2,
-            "h": 1
+            "h": 480,
+            "w": 320
           },
           {
-            "w": 4,
-            "h": 3
+            "h": 250,
+            "w": 300
           },
           {
-            "w": 6,
-            "h": 5
+            "h": 1920,
+            "w": 1080
           }
         ],
-        "w": 320,
         "h": 480,
-        "pos": 7
+        "pos": 7,
+        "w": 320
+      },
+      "bidfloor": 3,
+      "clickbrowser": 0,
+      "displaymanagerver": "1.10.3",
+      "ext": {
+        "position": "5",
+        "skadn": {
+          "skadnetids": [
+            "foobar.skadnetwork"
+          ],
+          "sourceapp": "foo_app_bundle",
+          "version": "2.0"
+        }
       },
       "instl": 1,
-      "bidfloor": 1,
-      "secure": 1,
-      "ext": {
-        "aps": [
-          {
-            "amzn_b": [
-              "1"
-            ],
-            "amzn_vid": [
-              "2"
-            ],
-            "amzn_h": [
-              "3"
-            ],
-            "amznp": [
-              "4"
-            ],
-            "amznrdr": [
-              "5"
-            ],
-            "amznslots": [
-              "6"
-            ],
-            "dc": [
-              "7"
-            ]
-          }
-        ],
-        "facebook_app_id": "facebook_app_id",
-        "position": "App Open"
-      }
+      "secure": 1
     }
   ],
-  "app": {
-    "name": "foo",
-    "bundle": "com.foo",
-    "domain": "foo.com",
-    "storeurl": "https://play.google.com/store/apps/details?id=com.foo",
-    "cat": [
-      "IAB14",
-      "IAB1",
-      "IAB9",
-      "IAB12",
-      "IAB16",
-      "IAB17",
-      "IAB18",
-      "IAB20"
-    ],
-    "privacypolicy": 0,
-    "paid": 0,
-    "publisher": {
-      "name": "foo",
-      "cat": [
-        "IAB14",
-        "IAB1",
-        "IAB9",
-        "IAB12",
-        "IAB16",
-        "IAB17",
-        "IAB18",
-        "IAB20"
-      ],
-      "domain": "foo.com"
-    }
-  },
-  "device": {
-    "ua": "Mozilla/5.0 (Linux; Android 8.0.0; Pixel 2 XL Build/OPD1.170816.004) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.139 Mobile Safari/537.36",
-    "dnt": 0,
-    "lmt": 0,
-    "ip": "71.125.59.151",
-    "devicetype": 1,
-    "make": "Pixel 2 XL",
-    "model": "Samsung",
-    "os": "android",
-    "osv": "4.2.4",
-    "language": "en",
-    "connectiontype": 6,
-    "ifa": "13579176-e94e-4e6e-96ae-572b787af21c"
-  },
-  "format": {
-    "w": 1080,
-    "h": 1920
-  },
-  "user": {
-    "age": 30,
-    "yob": 1991,
-    "gender": "male",
-  },
   "regs": {
     "coppa": 0,
+    "ext": {
+      "gdpr": 1,
+      "us_privacy": "1---"
+    }
   },
-  "ext": {
-    "api_key": "3b117631-538d-4315-bc47-d4e8ce6527e5",
-    "session_id": "fab5d528-5ac9-4082-a1ff-968a7f8fefc4"
+  "user": {
+    "age": 27,
+    "gender": "female",
+    "yob": 1993
   }
 }
 ```
@@ -384,122 +376,129 @@ If the Geo object is missing from the Device object, the geolocation will be det
 
 ```javascript
 {
+  "app": {
+    "bundle": "foo_bundle",
+    "cat": [
+      "IAB1"
+    ],
+    "domain": "https://www.foo_app.com",
+    "name": "foo_app",
+    "paid": 0,
+    "privacypolicy": 1,
+    "publisher": {
+      "cat": [
+        "IAB1",
+        "IAB17",
+        "IAB12",
+        "IAB14",
+        "IAB9",
+        "IAB20",
+        "IAB16",
+        "IAB18"
+      ],
+      "domain": "https://foo_app.com",
+      "name": "foo_app"
+    },
+    "storeurl": "https://apps.apple.com/app/foo_bundle",
+    "ver": "0.0.1"
+  },
+  "badv": [
+    "foobar.com"
+  ],
+  "bapp": [
+    "com.foo.bar"
+  ],
+  "bcat": [
+    "IAB_FOOBAR"
+  ],
+  "device": {
+    "carrier": "O2",
+    "connectiontype": 6,
+    "devicetype": 1,
+    "dnt": 1,
+    "geo": {
+      "country": "GBR",
+      "ipservice": 3,
+      "lat": 51.4964,
+      "lon": -0.1224,
+      "metro": "0",
+      "type": 2
+    },
+    "ifa": "cf3af75c-a938-4326-8697-d1a629cda086",
+    "ip": "1.0.0.0",
+    "language": "en",
+    "lmt": 1,
+    "make": "Apple",
+    "model": "iPhone13,4",
+    "os": "ios",
+    "osv": "14.7.1",
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 14_7_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+  },
+  "ext": {
+    "session_id": "4a74616f-7f0e-4b03-8c4a-2035f12f6178"
+  },
   "imp": [
     {
-      "video": {
-        "bidfloor": 3,
-        "mimes": [
-          "video/mp4"
-        ],
-        "minduration": 100,
-        "maxduration": 20000,
-        "w": 1080,
-        "h": 1920,
-        "startdelay": 0,
-        "skip": 0,
-        "pos": 1,
-        "api": [
-          2,
-          3
-        ],
-        "minbitrate": 1,
-        "maxbitrate": 200000
+      "bidfloor": 3,
+      "clickbrowser": 0,
+      "displaymanagerver": "1.10.3",
+      "ext": {
+        "position": "5",
+        "skadn": {
+          "skadnetids": [
+            "foobar.skadnetwork"
+          ],
+          "sourceapp": "foo_app_bundle",
+          "version": "2.0"
+        }
       },
       "instl": 1,
-      "bidfloor": 1,
       "secure": 1,
-      "ext": {
-        "aps": [
+      "video": {
+        "bidfloor": 3,
+        "companionad": [
           {
-            "amzn_b": [
-              "1"
-            ],
-            "amzn_vid": [
-              "2"
-            ],
-            "amzn_h": [
-              "3"
-            ],
-            "amznp": [
-              "4"
-            ],
-            "amznrdr": [
-              "5"
-            ],
-            "amznslots": [
-              "6"
-            ],
-            "dc": [
-              "7"
-            ]
+            "h": 50,
+            "w": 320
           }
         ],
-        "facebook_app_id": "facebook_app_id",
-        "position": "App Open"
+        "h": 926,
+        "linearity": 1,
+        "maxbitrate": 20000,
+        "maxduration": 60,
+        "mimes": [
+          "application/x-mpegurl",
+          "video/3gpp",
+          "video/mp4"
+        ],
+        "minbitrate": 1,
+        "minduration": 0,
+        "playbackmethod": [
+          2
+        ],
+        "protocols": [
+          3,
+          2,
+          6,
+          5
+        ],
+        "skip": 0,
+        "startdelay": 0,
+        "w": 428
       }
     }
   ],
-  "app": {
-    "name": "foo",
-    "bundle": "com.foo",
-    "domain": "foo.com",
-    "storeurl": "https://play.google.com/store/apps/details?id=com.foo",
-    "cat": [
-      "IAB14",
-      "IAB1",
-      "IAB9",
-      "IAB12",
-      "IAB16",
-      "IAB17",
-      "IAB18",
-      "IAB20"
-    ],
-    "privacypolicy": 0,
-    "paid": 0,
-    "publisher": {
-      "name": "foo",
-      "cat": [
-        "IAB14",
-        "IAB1",
-        "IAB9",
-        "IAB12",
-        "IAB16",
-        "IAB17",
-        "IAB18",
-        "IAB20"
-      ],
-      "domain": "foo.com"
-    }
-  },
-  "device": {
-    "ua": "Mozilla/5.0 (Linux; Android 8.0.0; Pixel 2 XL Build/OPD1.170816.004) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.139 Mobile Safari/537.36",
-    "dnt": 0,
-    "lmt": 0,
-    "ip": "71.125.59.151",
-    "devicetype": 1,
-    "make": "Pixel 2 XL",
-    "model": "Samsung",
-    "os": "android",
-    "osv": "4.2.4",
-    "language": "en",
-    "connectiontype": 6,
-    "ifa": "13579176-e94e-4e6e-96ae-572b787af21c"
-  },
-  "format": {
-    "w": 1080,
-    "h": 1920
-  },
-  "user": {
-    "age": 30,
-    "yob": 1991,
-    "gender": "male",
-  },
   "regs": {
     "coppa": 0,
+    "ext": {
+      "gdpr": 1,
+      "us_privacy": "1---"
+    }
   },
-  "ext": {
-    "api_key": "3b117631-538d-4315-bc47-d4e8ce6527e5",
-    "session_id": "fab5d528-5ac9-4082-a1ff-968a7f8fefc4"
+  "user": {
+    "age": 27,
+    "gender": "female",
+    "yob": 1993
   }
 }
 ```
@@ -510,146 +509,156 @@ This is a Nimbus specific example. ORTB does not allow for more than one creativ
 
 ```javascript
 {
+  "app": {
+    "bundle": "foo_bundle",
+    "cat": [
+      "IAB1"
+    ],
+    "domain": "https://www.foo_app.com",
+    "name": "foo_app",
+    "paid": 0,
+    "privacypolicy": 1,
+    "publisher": {
+      "cat": [
+        "IAB1",
+        "IAB17",
+        "IAB12",
+        "IAB14",
+        "IAB9",
+        "IAB20",
+        "IAB16",
+        "IAB18"
+      ],
+      "domain": "https://foo_app.com",
+      "name": "foo_app"
+    },
+    "storeurl": "https://apps.apple.com/app/foo_bundle",
+    "ver": "0.0.1"
+  },
+  "badv": [
+    "foobar.com"
+  ],
+  "bapp": [
+    "com.foo.bar"
+  ],
+  "bcat": [
+    "IAB_FOOBAR"
+  ],
+  "device": {
+    "carrier": "O2",
+    "connectiontype": 6,
+    "devicetype": 1,
+    "dnt": 1,
+    "geo": {
+      "country": "GBR",
+      "ipservice": 3,
+      "lat": 51.4964,
+      "lon": -0.1224,
+      "metro": "0",
+      "type": 2
+    },
+    "ifa": "cf3af75c-a938-4326-8697-d1a629cda086",
+    "ip": "1.0.0.0",
+    "language": "en",
+    "lmt": 1,
+    "make": "Apple",
+    "model": "iPhone13,4",
+    "os": "ios",
+    "osv": "14.7.1",
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 14_7_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+  },
+  "ext": {
+    "session_id": "4a74616f-7f0e-4b03-8c4a-2035f12f6178"
+  },
   "imp": [
     {
       "banner": {
-        "bidfloor": 2,
-        "battr": [
-          1,
-          2
+        "api": [
+          3,
+          5
         ],
+        "battr": [
+          0
+        ],
+        "bidfloor": 2,
         "format": [
           {
-            "w": 2,
-            "h": 1
+            "h": 480,
+            "w": 320
           },
           {
-            "w": 4,
-            "h": 3
+            "h": 250,
+            "w": 300
           },
           {
-            "w": 6,
-            "h": 5
+            "h": 1920,
+            "w": 1080
           }
         ],
-        "w": 320,
         "h": 480,
-        "pos": 7
+        "pos": 7,
+        "w": 320
       },
-      "video": {
-        "bidfloor": 3,
-        "mimes": [
-          "video/mp4"
-        ],
-        "minduration": 100,
-        "maxduration": 20000,
-        "w": 1080,
-        "h": 1920,
-        "startdelay": 0,
-        "skip": 0,
-        "pos": 1,
-        "api": [
-          2,
-          3
-        ],
-        "minbitrate": 1,
-        "maxbitrate": 200000
+      "bidfloor": 3,
+      "clickbrowser": 0,
+      "displaymanagerver": "1.10.3",
+      "ext": {
+        "position": "5",
+        "skadn": {
+          "skadnetids": [
+            "foobar.skadnetwork"
+          ],
+          "sourceapp": "foo_app_bundle",
+          "version": "2.0"
+        }
       },
       "instl": 1,
-      "bidfloor": 1,
       "secure": 1,
-      "ext": {
-        "aps": [
+      "video": {
+        "bidfloor": 3,
+        "companionad": [
           {
-            "amzn_b": [
-              "1"
-            ],
-            "amzn_vid": [
-              "2"
-            ],
-            "amzn_h": [
-              "3"
-            ],
-            "amznp": [
-              "4"
-            ],
-            "amznrdr": [
-              "5"
-            ],
-            "amznslots": [
-              "6"
-            ],
-            "dc": [
-              "7"
-            ]
+            "h": 50,
+            "w": 320
           }
         ],
-        "facebook_app_id": "facebook_app_id",
-        "position": "App Open"
+        "h": 926,
+        "linearity": 1,
+        "maxbitrate": 20000,
+        "maxduration": 60,
+        "mimes": [
+          "application/x-mpegurl",
+          "video/3gpp",
+          "video/mp4"
+        ],
+        "minbitrate": 1,
+        "minduration": 0,
+        "playbackmethod": [
+          2
+        ],
+        "protocols": [
+          3,
+          2,
+          6,
+          5
+        ],
+        "skip": 0,
+        "startdelay": 0,
+        "w": 428
       }
     }
   ],
-  "app": {
-    "name": "foo",
-    "bundle": "com.foo",
-    "domain": "foo.com",
-    "storeurl": "https://play.google.com/store/apps/details?id=com.foo",
-    "cat": [
-      "IAB14",
-      "IAB1",
-      "IAB9",
-      "IAB12",
-      "IAB16",
-      "IAB17",
-      "IAB18",
-      "IAB20"
-    ],
-    "privacypolicy": 0,
-    "paid": 0,
-    "publisher": {
-      "name": "foo",
-      "cat": [
-        "IAB14",
-        "IAB1",
-        "IAB9",
-        "IAB12",
-        "IAB16",
-        "IAB17",
-        "IAB18",
-        "IAB20"
-      ],
-      "domain": "foo.com"
-    }
-  },
-  "device": {
-    "ua": "Mozilla/5.0 (Linux; Android 8.0.0; Pixel 2 XL Build/OPD1.170816.004) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.139 Mobile Safari/537.36",
-    "dnt": 0,
-    "lmt": 0,
-    "ip": "71.125.59.151",
-    "devicetype": 1,
-    "make": "Pixel 2 XL",
-    "model": "Samsung",
-    "os": "android",
-    "osv": "4.2.4",
-    "language": "en",
-    "connectiontype": 6,
-    "ifa": "13579176-e94e-4e6e-96ae-572b787af21c"
-  },
-  "format": {
-    "w": 1080,
-    "h": 1920
-  },
-  "user": {
-    "age": 30,
-    "yob": 1991,
-    "gender": "male",
-  },
   "regs": {
     "coppa": 0,
+    "ext": {
+      "gdpr": 1,
+      "us_privacy": "1---"
+    }
   },
-  "ext": {
-    "api_key": "3b117631-538d-4315-bc47-d4e8ce6527e5",
-    "session_id": "fab5d528-5ac9-4082-a1ff-968a7f8fefc4"
+  "user": {
+    "age": 27,
+    "gender": "female",
+    "yob": 1993
   }
 }
 ```
@@ -660,9 +669,11 @@ This is a Nimbus specific example. ORTB does not allow for more than one creativ
 |--|--|--|
 |type |string; required |allows a publisher to quickly know if this is VAST video, HTML banner, or Native|
 |auction_id |string; required |is a Nimbus trace id|
+|adomain |string array; optional |ads reported buyer domains|
 |bid_in_cents |int; required |the winning bid value in cents to avoid float math loss|
 |bid_raw |float; required |the winning bid value unrounded|
 |content_type |int; optional |meta data about the ad markup|
+|crid |int; optional |creative id reported by the buyer|
 |height |int; optional |height meta data about the asset|
 |width |int; optional |width meta data about the asset|
 |is_interstitial |int; |either 0 or 1 and determines if the ad size is 320x480 (interstitial) |
@@ -671,12 +682,19 @@ This is a Nimbus specific example. ORTB does not allow for more than one creativ
 |network |string; required |winning demand source|
 |trackers |Trackers (object); optional |provides additional trackers that must be handled by the client, used for Native display such as Facebook|
 |placement_id |string; required |provides additional information about the network's winning line item. Used with legacy demand sources|
+|ext |ext object; optional | Additional metadata|
 
 ## Bid Trackers Object
 
 |Atribute|Type|Description|
 |--|--|--|
 |impression_trackers |string array; required |provides a list of trackers that the client has to fire as a callback event to rendering the ad successfully|
+
+## Object: Ext (Bid Response extension object)
+
+|Atribute|Type|Description|
+|--|--|--|
+|skadn |skadn object; optional |See [IAB Spec][22] for more details|
 
 ## Basic Publisher Example Response
 
@@ -686,7 +704,9 @@ This response structure deviates from the ORTB response structure and is more pu
 {
     "type": "static", // indicates that the admarkup is html
     "auction_id": "11679895-4523-440c-925a-96d4cd4c58ba", // used for tracing
+    "adomain": ["foo.com", "bar.com"],
     "bid_in_cents": 0, // used for analytics
+    "crid": "123456789"
     "content_type": "text/html; charset=utf-8", // meta information
     "height": 480,
     "width": 320,
@@ -723,3 +743,4 @@ We’ve seen some demand partners take this approach as well and we favored it o
 [19]:https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=49
 [20]:https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=18
 [21]:https://github.com/InteractiveAdvertisingBureau/openrtb/blob/master/supplychainobject.md
+[22]:https://github.com/InteractiveAdvertisingBureau/openrtb/blob/master/extensions/community_extensions/skadnetwork.md
