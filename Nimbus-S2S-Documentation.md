@@ -716,6 +716,18 @@ This response structure deviates from the ORTB response structure and is more pu
 }
 ```  
 
+## Basic Publisher No Bid Example Response
+If Nimbus could not return an ad, you should expect a status code of 404 with a JSON body that looks like this
+
+```javascript
+{
+    "id": "d6030ff8-5bd4-4f5d-b320-81bbd1110e0b",
+    "status_code": 404,
+    "nbr": 11,
+    "message": "No Bid"
+}
+```
+
 ## Special Notes
 
 Regarding underscores in property names: The OpenRTB spec itself is occasionally inconsistent when it comes to underscores. Nearly all properties in the spec are lowercase, no underscored. However, there’s an Anti-patterns section in the spec that references a `private_auction` flag containing an underscore.
@@ -744,3 +756,4 @@ We’ve seen some demand partners take this approach as well and we favored it o
 [20]:https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=18
 [21]:https://github.com/InteractiveAdvertisingBureau/openrtb/blob/master/supplychainobject.md
 [22]:https://github.com/InteractiveAdvertisingBureau/openrtb/blob/master/extensions/community_extensions/skadnetwork.md
+
