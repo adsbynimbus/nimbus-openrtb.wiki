@@ -670,7 +670,7 @@ This is a Nimbus specific example. ORTB does not allow for more than one creativ
 |bid_in_cents |int; required |the winning bid value in cents to avoid float math loss|
 |bid_raw |float; required |the winning bid value unrounded|
 |content_type |string; optional |meta data about the ad markup|
-|crid |int; optional |creative id reported by the buyer|
+|crid |string; optional |creative id reported by the buyer|
 |height |int; optional |height meta data about the asset|
 |width |int; optional |width meta data about the asset|
 |is_interstitial |int; |either 0 or 1 and determines if the ad size is 320x480 (interstitial) |
@@ -708,6 +708,7 @@ This response structure deviates from the ORTB response structure and is more pu
   "bid_in_cents": 100,
   "bid_raw": 1.00,
   "content_type": "text/html; charset=utf-8",
+  "crid": "foobar",
   "height": 480,
   "is_interstitial": 1,
   "is_mraid": 1,
