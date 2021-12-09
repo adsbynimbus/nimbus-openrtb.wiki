@@ -1,3 +1,4 @@
+
 # Nimbus Publisher API Documentation
 
 The Nimbus ad server is Open Real-Time Bidding ([ORTB](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf)) version 2.5 compliant, however please review below as the spec has been optimized for communication performance around the Nimbus specific hybrid auctions.
@@ -67,7 +68,7 @@ The impression object has been modified from the ORTB specification.  Nimbus all
 |banner |object; optional |See ORTB 2.5 section [3.2.6][2]|
 |video |object; optional |See ORTB 2.5 section [3.2.7][3]|
 |instl |integer; default 0 |See ORTB 2.5 section [3.2.4][1] required if using Banner Adsizes 320x480 or 480x320|
-|bidfloor |float; default 1.00 |This deviates from ORTB 2.5, this is the base auction floor or the minimum accepted bid value you'll allow for the auction. This is useful for demand that continue to use line items over header bidding or RTB|
+|~~bidfloor~~ |~~float; default 1.00~~ DEPRECATED|~~This deviates from ORTB 2.5, this is the base auction floor or the minimum accepted bid value you'll allow for the auction. This is useful for demand that continue to use line items over header bidding or RTB~~|
 |secure |integer; default 1 |See ORTB 2.5 section [3.2.4][1]|
 |ext |object; required| Used to pass in the optional APS and Facebook data as well as the required position data|
 
@@ -337,7 +338,6 @@ If the Geo object is missing from the Device object, the geolocation will be det
         "pos": 7,
         "w": 320
       },
-      "bidfloor": 3,
       "clickbrowser": 0,
       "displaymanagerver": "1.10.3",
       "ext": {
@@ -436,7 +436,6 @@ If the Geo object is missing from the Device object, the geolocation will be det
   },
   "imp": [
     {
-      "bidfloor": 3,
       "clickbrowser": 0,
       "displaymanagerver": "1.10.3",
       "ext": {
@@ -596,7 +595,6 @@ This is a Nimbus specific example. ORTB does not allow for more than one creativ
         "pos": 7,
         "w": 320
       },
-      "bidfloor": 3,
       "clickbrowser": 0,
       "displaymanagerver": "1.10.3",
       "ext": {
