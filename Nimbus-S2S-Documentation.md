@@ -1,4 +1,5 @@
 
+
 # Nimbus Publisher API Documentation
 
 The Nimbus ad server is Open Real-Time Bidding ([ORTB](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf)) version 2.5 compliant, however please review below as the spec has been optimized for communication performance around the Nimbus specific hybrid auctions.
@@ -102,7 +103,7 @@ If any other size from the above table is submitted Nimbus will ensure ONLY that
 
 |Atribute|Type|Description|
 |--|--|--|
-|bidfloor |float; default 2.00 |This deviates from ORTB 2.5. This floor for dictates the minimum bid value RTB demand sources are allowed to pass Nimbus for a static asset. The floor defaults to 2.00 if not set explicitly by the caller. Meaning that if you wish the floor to be 0.00, them 0.00 must be submitted|
+|bidfloor |float |This deviates from ORTB 2.5. This floor for dictates the minimum bid value RTB demand sources are allowed to pass Nimbus for a static asset. If the field is not explicitly set then a value of 0.0 will be sent to demand|
 |battr |integer array; |Blocked creative attributes. Refer to ORTB 2.5 List [5.3][16]|
 |format |object array; recommended |See ORTB 2.5 section [3.2.6][2], is an array of supported ad sizes for the placement and is only valid given the request for a an interstitial placement, see the example bid request for an example|
 |w |integer |See ORTB 2.5 section [3.2.6][2], this is equal to a single supported ad size. For example for interstitial ads set to 320, rectangle banners set to 300, and for small banners set to 728|
@@ -115,7 +116,7 @@ If any other size from the above table is submitted Nimbus will ensure ONLY that
 
 |Atribute|Type|Description|
 |--|--|--|
-|bidfloor |float; default 3.00|This deviates from ORTB 2.5. This floor for dictates the minimum bid value RTB demand sources are allowed to pass Nimbus for a video asset. The floor defaults to 3.00 if not set explicitly by the caller. Meaning that if you wish the floor to be 0.00, them 0.00 must be submitted|
+|bidfloor |float |This deviates from ORTB 2.5. This floor for dictates the minimum bid value RTB demand sources are allowed to pass Nimbus for a static asset. If the field is not explicitly set then a value of 0.0 will be sent to demand|
 |companionad |banner object array | See ORTB 2.5 section [3.2.7][3]|
 |companiontype |interger array | See ORTB 2.5 section [3.2.7][3]|
 |battr |integer array |Blocked creative attributes. Refer to ORTB 2.5 List [5.3][16]|
