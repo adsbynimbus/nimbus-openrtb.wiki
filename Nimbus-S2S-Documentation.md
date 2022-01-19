@@ -242,8 +242,8 @@ If the Geo object is missing from the Device object, the geolocation will be det
 
 |Atribute|Type|Description|
 |--|--|--|
-|omidpn |string; required | identifier of the [OM SDK][21] integration, this is the same as the "name" parameter of the OMID Partner object |
-|Omidpv |string; optional  | version of the [OM SDK][21] version |
+|omidpn |string; required | identifier of the [OM SDK][23] integration, this is the same as the "name" parameter of the OMID Partner object |
+|Omidpv |string; optional  | version of the [OM SDK][23] version |
 
 ## Static Bid Request Body Example
 
@@ -767,3 +767,4 @@ We’ve seen some demand partners take this approach as well and we favored it o
 [20]:https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf#page=18
 [21]:https://github.com/InteractiveAdvertisingBureau/openrtb/blob/master/supplychainobject.md
 [22]:https://github.com/InteractiveAdvertisingBureau/openrtb/blob/master/extensions/community_extensions/skadnetwork.md
+[23]:https://iabtechlab.com/standards/open-measurement-sdk/
