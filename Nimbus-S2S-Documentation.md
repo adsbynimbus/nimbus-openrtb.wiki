@@ -1,5 +1,6 @@
 
 
+
 # Nimbus Publisher API Documentation
 
 The Nimbus ad server is Open Real-Time Bidding ([ORTB](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf)) version 2.5 compliant, however please review below as the spec has been optimized for communication performance around the Nimbus specific hybrid auctions.
@@ -678,6 +679,7 @@ This is a Nimbus specific example. ORTB does not allow for more than one creativ
 |network |string; required |winning demand source|
 |trackers |Trackers (object); required |provides additional trackers that must be handled by the client, used for Native display such as Facebook|
 |placement_id |string; required |provides additional information about the network's winning line item. Used with legacy demand sources|
+|video_duration |int; | returns the duration in seconds of the video ad if a duration was present|
 |ext |ext object; optional | Additional metadata|
 
 ## Bid Trackers Object
