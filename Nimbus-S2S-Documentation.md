@@ -679,7 +679,7 @@ This is a Nimbus specific example. ORTB does not allow for more than one creativ
 |network |string; required |winning demand source|
 |trackers |Trackers (object); required |provides additional trackers that must be handled by the client, used for Native display such as Facebook|
 |placement_id |string; required |provides additional information about the network's winning line item. Used with legacy demand sources|
-|video_duration |int; | returns the duration in seconds of the video ad if a duration was present|
+|duration |int; | returns the duration in seconds of the ad for none banner/static ads if a duration was present|
 |ext |ext object; optional | Additional metadata|
 
 ## Bid Trackers Object
