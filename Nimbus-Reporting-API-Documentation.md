@@ -2,7 +2,7 @@
 
 The Nimbus Reporting API provides real-time data and analytics for your application's Nimbus integration. Using a RESTful interface with JSON responses, it powers the Nimbus Dashboard as well as supporting custom integrations that end-users can leverage for their own data integrations.
 
-### API Access & Hostanme
+### API Access & Hostname
 All requests should be made to the following hostname:
 
 ```
