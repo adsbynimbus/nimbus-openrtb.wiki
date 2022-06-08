@@ -144,7 +144,7 @@ If any other size from the above table is submitted Nimbus will ensure ONLY that
 
 |Atribute|Type|Description|
 |--|--|--|
-|is_rewarded |integer; required | Flags to Nimbus and any supporting demand that this request is for a rewarded video ad|
+|is_rewarded |integer; | Flags to Nimbus and any supporting demand that this request is for a rewarded video ad|
 
 ## Object: Format
 
