@@ -1,6 +1,7 @@
 
 
 
+
 # Nimbus Publisher API Documentation
 
 The Nimbus ad server is Open Real-Time Bidding ([ORTB](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf)) version 2.5 compliant, however please review below as the spec has been optimized for communication performance around the Nimbus specific hybrid auctions.
@@ -138,6 +139,12 @@ If any other size from the above table is submitted Nimbus will ensure ONLY that
 |minbitrate |integer; recommended; default 0 |See ORTB 2.5 section [3.2.7][3]|
 |maxbitrate |integer; recommended; default 20000 |See ORTB 2.5 section [3.2.7][3]|
 |maxbitrate |integer; recommended; default 20000 |See ORTB 2.5 section [3.2.7][3]|
+
+## Object: Ext (Video extension object)
+
+|Atribute|Type|Description|
+|--|--|--|
+|is_rewarded |integer; required | Flags to Nimbus and any supporting demand that this request is for a rewarded video ad|
 
 ## Object: Format
 
@@ -743,7 +750,7 @@ If Nimbus could not return an ad, you should expect a status code of 404 with a 
 
 ## Special Notes
 
-Regarding underscores in property names: The OpenRTB spec itself is occasionally inconsistent when it comes to underscores. Nearly all properties in the spec are lowercase, no underscored. However, there’s an Anti-patterns section in the spec that references a `private_auction` flag containing an underscore.
+Regarding underscores in property names: The OpenRTB spec itself is occasionally inconsistent when it comes to underscores. Nearly all properties in the spec are lowercase, not underscored. However, there’s are anti-patterns section in the spec that references a `private_auction` flag containing an underscore.
 The `api_key`, `facebook_app_id`, and `session_id` properties in our docs are both properties contained within Extension  objects in the spec. As such, we include underscores in those properties as an anti-pattern to enable the reader to quickly distinguish custom fields from RTB specified fields.
 We’ve seen some demand partners take this approach as well and we favored it ourselves.
 
