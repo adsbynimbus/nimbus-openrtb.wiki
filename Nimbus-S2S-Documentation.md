@@ -1,7 +1,3 @@
-
-
-
-
 # Nimbus Publisher API Documentation
 
 The Nimbus ad server is Open Real-Time Bidding ([ORTB](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf)) version 2.5 compliant, however please review below as the spec has been optimized for communication performance around the Nimbus specific hybrid auctions.
@@ -228,7 +224,7 @@ If the Geo object is missing from the Device object, the geolocation will be det
 |Atribute|Type|Description|
 |--|--|--|
 |age |int; recommended |Nimbus specific it provides an alternative to `yob`|
-|buyeruid |string; recommended |See ORTB 2.5 section [3.2.20][6], it is used to incorporate facebook into the auction and is equal to the Facebook bidder token given by the Facebook SDK|
+|buyeruid |string; recommended |See ORTB 2.5 section [3.2.20][6]|
 |yob |int; recommended |See ORTB 2.5 section [3.2.20][6]|
 |gender |string; recommended |See ORTB 2.5 section [3.2.20][6]|
 |keywords |string; recommended |See ORTB 2.5 section [3.2.20][6]|
