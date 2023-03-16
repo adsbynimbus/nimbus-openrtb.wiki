@@ -31,7 +31,7 @@ GET /v1/reporting/{publisher_key}
 |--|--|--|--|
 |start_date | YYYY-MM-DD | Date from which to get reporting data|Yes|
 |end_date | YYYY-MM-DD | Date to which to get reporting data|Yes|
-|displayed_info[] |requests<br>wins<br>impressions<br>clicks<br>win_rate<br>render_rate<br>ctr<br>cpm<br>rcpm<br>revenue | Explicitly specify the fields to return in the response payload. Unspecified values may be returned as empty strings. <br><br>Note: Requests and Win Rate may not be available when grouping by `creative_type` or `source_id` in grouped_by[] field| Yes|
+|displayed_info[] |requests<br>wins<br>impressions<br>clicks<br>win_rate<br>render_rate<br>ctr<br>cpm<br>rcpm<br>revenue | Explicitly specify the fields to return in the response payload. Unspecified values may be returned as empty strings or zero values. There is also a duplicate of each field with a `_raw` suffix that can be passed to return an unformatted decimal version of the value. <br><br>Note: Requests and Win Rate may not be available when grouping by `creative_type` or `source_id` in grouped_by[] field| Yes|
 |grouped_by[] |date<br>position<br>platform_id<br>country<br>creative_type<br>source_id | Group reporting data by any or all of these properties. For simple daily reporting numbers, we recommend starting off by passing only `date`|No|
 
 |Response Fields|Type|Description|
