@@ -15,7 +15,7 @@ Users are asked to request two items from their account manager in order to acce
 * `api_key`: A JSON Web Token (JWT) representing a Nimbus Dashboard user's access the API.
 
 ### Authorization
-The API implements Bearer Token Authentication . An `Authorization header with a bearer token is required when making any API requests:
+The API implements Bearer Token Authentication. An `Authorization` header with a bearer token is required when making any API requests:
 
 ```
 Authorization: Bearer {api_key}
