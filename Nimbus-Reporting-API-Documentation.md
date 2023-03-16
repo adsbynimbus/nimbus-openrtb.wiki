@@ -12,7 +12,7 @@ https://dashboard.adsbynimbus.com
 Users are asked to request two items from their account manager in order to access the API:
 
 * `publisher_key`: The string key used to refer to a given publisher's app integration, ex: "timehop"
-* `api_key`: A JSON Web Token (JWT) representing a Nimbus Dashboard user's access the API.
+* `api_key`: A JSON Web Token (JWT) representing a Nimbus Dashboard user's access the Reporting API. Your Nimbus account manager can provide this for you.
 
 ### Authorization
 The API implements Bearer Token Authentication. An `Authorization` header with a bearer token is required when making any API requests:
