@@ -182,3 +182,5 @@ Response:
   "download_url": "/v1/reporting/{publisher_key}?start_date=2019-01-01&end_date=2019-01-07&format=csv&grouped_by%5B%5D=date&displayed_info%5B%5D=requests&displayed_info%5B%5D=wins&displayed_info%5B%5D=impressions&displayed_info%5B%5D=win_rate&displayed_info%5B%5D=render_rate&displayed_info%5B%5D=cpm&displayed_info%5B%5D=revenue&sort_by=date&sort_order=desc",
 }
 ```
+
+Note: The maximum size of a `GET` request is usually limited to 2048 characters. If your `GET` request exceeds this limit due to the amount of query parameters it contains, the API also supports the above as a `POST` request, in which the query parameters described above are to be sent as form URL encoded `POST` body parameters instead.
